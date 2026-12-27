@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "skydive-arena-challenge",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "ff14b386ed9471cc7192deb8dd3534e8aca343dff230fa163e7e757d115226d8",
+      "size_bytes": 7715
+    }
+  ]
+}

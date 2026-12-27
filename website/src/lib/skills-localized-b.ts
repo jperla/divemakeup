@@ -551,6 +551,53 @@ export const SKILLS_LOCALIZED_B: Record<'de' | 'ko' | 'es' | 'fr', LocalizedSkil
         },
       ],
     },
+    'skydive-arena-challenge': {
+      title: 'Skydive-Arena: Desktop-Benchmark-Challenge',
+      summary:
+        'Führt Schritt für Schritt durch die Live-Umgebung Skydive-Arena auf Hugging Face: Core-5-Aufgabe wählen, Prompt kopieren, schwebende Insel im KI-Auto-Modus öffnen und die 1000-Punkte-Wertung prüfen oder exportieren.',
+      appLabel: 'Skydive-Arena (Browser)',
+      whenToUse:
+        'Ideal, um reale Computer-Use-Abläufe anhand standardisierter Aufgaben aus MiG-NJU/MiniSkydive (arXiv:2612.35593, Apache-2.0) reproduzierbar zu testen oder vorzuführen.',
+      triggerExample: '„Zeig mir, wie ich eine Core-5-Aufgabe in Skydive-Arena starte und den Score exportiere.“',
+      compatibility:
+        'Skydive-Arena in Chrome, Edge, Safari, Firefox oder Brave unter macOS, Windows oder Linux (schreibgeschützter L0-Leitfaden).',
+      prerequisites: [
+        'Öffne https://lxysl-skydive-arena.static.hf.space in einem Desktop-Browser.',
+        'Teile keine JSON-Exporte oder Screenshots mit privaten Browser-Tabs, Cookies oder Kontokennungen.',
+      ],
+      steps: [
+        {
+          title: 'Core-5-Aufgabe wählen',
+          instruction:
+            'Öffne https://lxysl-skydive-arena.static.hf.space und wähle D1 Courier, C2 Studio oder E2 Desk aus der 13-Aufgaben-Lobby.',
+          cueLabel: 'Schritt 1: D1 Courier, C2 Studio oder E2 Desk wählen',
+          verifyHint: 'Prüft, ob die Arbeitsfläche mit Skydive Prompt, Reset und Objective geladen ist.',
+        },
+        {
+          title: 'Standard-Modell-Prompt kopieren',
+          instruction:
+            'Klicke auf Skydive Prompt und wähle Copy & Switch to Model, damit die Arena in den sauberen Evaluationsmodus wechselt.',
+          cueLabel: 'Schritt 2: Skydive Prompt → Copy & Switch to Model',
+          verifyHint: 'Erkennt den Hinweis Copied oder den aktiven Model-Modus im Kopfbereich.',
+        },
+        {
+          title: 'Dive Makeup aufrufen & starten',
+          instruction:
+            'Stelle Dive Makeup auf KI Auto, drücke Ctrl+Shift+Space (macOS: Cmd+Shift+Space), füge den Prompt ein und sende ihn ab, um Xiaoqian auf dem Live-Canvas zu beobachten.',
+          cueLabel: 'Schritt 3: Ctrl+Shift+Space drücken & Prompt einfügen',
+          verifyHint: 'Beobachtet Änderungen auf dem Canvas und wartet, bis der Durchlauf zur Ruhe kommt.',
+          shortcutMac: '⌘⇧Space',
+          shortcutWin: 'Ctrl+Shift+Space',
+        },
+        {
+          title: '1000-Punkte-Score prüfen & exportieren',
+          instruction:
+            'Prüfe die programmatische 1000-Punkte-Aufschlüsselung und exportiere bei Bedarf den JSON-Bericht zum Vergleich.',
+          cueLabel: 'Schritt 4: 1000-Punkte-Score prüfen & JSON exportieren',
+          verifyHint: 'Bestätigt, dass die Auswertungskarte und die Export-Schaltfläche stabil sichtbar sind.',
+        },
+      ],
+    },
     'wordpress-permalink-ssl-check': {
       title: 'WordPress: Permalinks & HTTPS/SSL prüfen',
       summary:
@@ -1141,6 +1188,53 @@ export const SKILLS_LOCALIZED_B: Record<'de' | 'ko' | 'es' | 'fr', LocalizedSkil
             '상단 플로팅 디버그 툴바(Step Over / Step Into / Continue)로 단계를 이동하면서 왼쪽에서 실시간 고루틴과 Variables, Call Stack을 점검하세요.',
           cueLabel: '4단계: Variables 및 Call Stack 점검',
           verifyHint: '중단점에서 현재 변수 값과 호출 스택이 정확히 나타납니다.',
+        },
+      ],
+    },
+    'skydive-arena-challenge': {
+      title: 'Skydive-Arena 데스크톱 평가 챌린지',
+      summary:
+        'Hugging Face의 Skydive-Arena 실시간 평가 공간에서 Core 5 과제를 고르고 표준 프롬프트를 복사한 뒤 AI 자동 모드의 플로팅 아일랜드로 실행하고 1000점 채점 결과를 확인·내보냅니다.',
+      appLabel: 'Skydive-Arena (브라우저)',
+      whenToUse:
+        'MiG-NJU/MiniSkydive(arXiv:2612.35593, Apache-2.0) 기반 표준 데스크톱 과제로 Dive Makeup의 실제 Computer Use 성능을 검증하거나 시연할 때 유용합니다.',
+      triggerExample: '“Skydive-Arena에서 Core 5 과제 실행하고 1000점 점수 확인하는 법 알려줘.”',
+      compatibility:
+        'macOS, Windows, Linux의 Chrome, Edge, Safari, Firefox, Brave에서 Skydive-Arena 지원 (읽기 전용 L0 가이드).',
+      prerequisites: [
+        '데스크톱 브라우저에서 https://lxysl-skydive-arena.static.hf.space를 열어 두세요.',
+        'JSON 리포트나 스크린샷 공유 시 개인 탭, 쿠키, 계정 식별자가 노출되지 않도록 주의하세요.',
+      ],
+      steps: [
+        {
+          title: 'Core 5 과제 선택',
+          instruction:
+            'https://lxysl-skydive-arena.static.hf.space를 열고 13개 과제 로비에서 D1 Courier, C2 Studio 또는 E2 Desk를 선택하세요.',
+          cueLabel: '1단계: D1 Courier, C2 Studio, E2 Desk 중 선택',
+          verifyHint: 'Skydive Prompt, Reset, Objective 컨트롤이 표시되는지 확인합니다.',
+        },
+        {
+          title: '표준 모델 프롬프트 복사',
+          instruction:
+            'Skydive Prompt를 클릭하고 Copy & Switch to Model을 선택해 깔끔한 평가 모드로 전환하세요.',
+          cueLabel: '2단계: Skydive Prompt → Copy & Switch to Model',
+          verifyHint: 'Copied 표시 또는 Model 모드 전환을 확인합니다.',
+        },
+        {
+          title: 'Dive Makeup 호출 및 실행',
+          instruction:
+            'Dive Makeup을 AI 자동 모드로 전환한 뒤 Ctrl+Shift+Space(macOS는 Cmd+Shift+Space)를 눌러 프롬프트를 붙여넣고 제출해 라이브 캔버스 조작을 지켜보세요.',
+          cueLabel: '3단계: Ctrl+Shift+Space 누르고 프롬프트 붙여넣기',
+          verifyHint: '캔버스 픽셀 변화와 작업 완료 후 안정 상태를 확인합니다.',
+          shortcutMac: '⌘⇧Space',
+          shortcutWin: 'Ctrl+Shift+Space',
+        },
+        {
+          title: '1000점 점수 확인 및 내보내기',
+          instruction:
+            '프로그램 기반 1000점 정산 내역을 확인하고 필요하면 비교용 JSON 리포트를 내보내세요.',
+          cueLabel: '4단계: 1000점 점수 확인 및 JSON 내보내기',
+          verifyHint: '점수 카드와 Export JSON 버튼이 안정적으로 표시되는지 확인합니다.',
         },
       ],
     },
@@ -1738,6 +1832,53 @@ export const SKILLS_LOCALIZED_B: Record<'de' | 'ko' | 'es' | 'fr', LocalizedSkil
         },
       ],
     },
+    'skydive-arena-challenge': {
+      title: 'Skydive-Arena: desafío de evaluación',
+      summary:
+        'Te guía por el entorno Skydive-Arena en Hugging Face para elegir una tarea Core 5, copiar el prompt estándar, invocar la isla flotante en modo IA Auto y revisar o exportar la puntuación sobre 1000 puntos.',
+      appLabel: 'Skydive-Arena (navegador)',
+      whenToUse:
+        'Úsalo para evaluar o mostrar el rendimiento real de Computer Use con tareas estandarizadas adaptadas de MiG-NJU/MiniSkydive (arXiv:2612.35593, Apache-2.0).',
+      triggerExample: '«Guíame para ejecutar una tarea Core 5 en Skydive-Arena y revisar la puntuación de 1000 puntos.»',
+      compatibility:
+        'Skydive-Arena en Chrome, Edge, Safari, Firefox o Brave en macOS, Windows o Linux (solo lectura L0).',
+      prerequisites: [
+        'Abre https://lxysl-skydive-arena.static.hf.space en tu navegador de escritorio.',
+        'Evita compartir informes JSON o capturas que muestren pestañas personales, cookies o datos de cuenta.',
+      ],
+      steps: [
+        {
+          title: 'Elegir una tarea Core 5',
+          instruction:
+            'Abre https://lxysl-skydive-arena.static.hf.space y selecciona D1 Courier, C2 Studio o E2 Desk en la sala de 13 tareas.',
+          cueLabel: 'Paso 1: Elige D1 Courier, C2 Studio o E2 Desk',
+          verifyHint: 'Comprueba que aparecen los controles Skydive Prompt, Reset y Objective.',
+        },
+        {
+          title: 'Copiar el prompt estándar',
+          instruction:
+            'Pulsa Skydive Prompt y elige Copy & Switch to Model para cambiar la Arena a modo evaluación limpia.',
+          cueLabel: 'Paso 2: Skydive Prompt → Copy & Switch to Model',
+          verifyHint: 'Detecta la confirmación Copied o el modo Model activo en la cabecera.',
+        },
+        {
+          title: 'Invocar Dive Makeup y ejecutar',
+          instruction:
+            'Activa el modo IA Auto en Dive Makeup, pulsa Ctrl+Shift+Space (o Cmd+Shift+Space en macOS), pega el prompt y envíalo para ver a Xiaoqian operar el lienzo.',
+          cueLabel: 'Paso 3: Pulsa Ctrl+Shift+Space y pega el prompt',
+          verifyHint: 'Observa la actividad del lienzo y espera a que el estado se estabilice.',
+          shortcutMac: '⌘⇧Space',
+          shortcutWin: 'Ctrl+Shift+Space',
+        },
+        {
+          title: 'Revisar y exportar los 1000 puntos',
+          instruction:
+            'Consulta el desglose programático sobre 1000 puntos y exporta opcionalmente el informe JSON para comparar resultados.',
+          cueLabel: 'Paso 4: Revisa el puntaje de 1000 y exporta JSON',
+          verifyHint: 'Confirma que la tarjeta de puntuación y el botón Export quedan visibles.',
+        },
+      ],
+    },
     'wordpress-permalink-ssl-check': {
       title: 'WordPress: enlaces permanentes y salud SSL',
       summary:
@@ -2329,6 +2470,53 @@ export const SKILLS_LOCALIZED_B: Record<'de' | 'ko' | 'es' | 'fr', LocalizedSkil
             'Utilisez la barre flottante (Step Over / Step Into / Continue) tout en inspectant les goroutines, Variables et Call Stack à gauche.',
           cueLabel: 'Étape 4 : Inspectez Variables et Call Stack',
           verifyHint: 'Les valeurs locales et la pile d’appels sont visibles au point d’arrêt.',
+        },
+      ],
+    },
+    'skydive-arena-challenge': {
+      title: 'Skydive-Arena : défi d’évaluation bureau',
+      summary:
+        'Vous guide dans l’espace Skydive-Arena sur Hugging Face pour choisir une tâche Core 5, copier le prompt standard, appeler l’îlot flottant en mode IA Auto et consulter ou exporter le score sur 1000 points.',
+      appLabel: 'Skydive-Arena (navigateur)',
+      whenToUse:
+        'Idéal pour évaluer ou démontrer les capacités Computer Use sur des tâches normalisées adaptées de MiG-NJU/MiniSkydive (arXiv:2612.35593, Apache-2.0).',
+      triggerExample: '« Guide-moi pour lancer une tâche Core 5 dans Skydive-Arena et exporter le score sur 1000 points. »',
+      compatibility:
+        'Skydive-Arena dans Chrome, Edge, Safari, Firefox ou Brave sous macOS, Windows ou Linux (lecture seule L0).',
+      prerequisites: [
+        'Ouvrez https://lxysl-skydive-arena.static.hf.space dans un navigateur de bureau.',
+        'Évitez de partager des rapports JSON ou captures contenant des onglets privés, cookies ou identifiants.',
+      ],
+      steps: [
+        {
+          title: 'Choisir une tâche Core 5',
+          instruction:
+            'Ouvrez https://lxysl-skydive-arena.static.hf.space puis sélectionnez D1 Courier, C2 Studio ou E2 Desk parmi les 13 tâches.',
+          cueLabel: 'Étape 1 : Choisissez D1 Courier, C2 Studio ou E2 Desk',
+          verifyHint: 'Vérifie l’affichage de Skydive Prompt, Reset et Objective.',
+        },
+        {
+          title: 'Copier le prompt standard',
+          instruction:
+            'Cliquez sur Skydive Prompt puis sur Copy & Switch to Model afin de passer l’arène en mode évaluation propre.',
+          cueLabel: 'Étape 2 : Skydive Prompt → Copy & Switch to Model',
+          verifyHint: 'Détecte le retour Copied ou l’activation du mode Model.',
+        },
+        {
+          title: 'Ouvrir Dive Makeup et lancer',
+          instruction:
+            'Passez Dive Makeup en mode IA Auto, appuyez sur Ctrl+Shift+Space (Cmd+Shift+Space sur macOS), collez le prompt et validez pour observer Xiaoqian agir sur le canevas.',
+          cueLabel: 'Étape 3 : Ctrl+Shift+Space et coller le prompt',
+          verifyHint: 'Suit la mise à jour du canevas jusqu’à la stabilisation finale.',
+          shortcutMac: '⌘⇧Space',
+          shortcutWin: 'Ctrl+Shift+Space',
+        },
+        {
+          title: 'Consulter et exporter le score',
+          instruction:
+            'Examinez le détail programmatique sur 1000 points et exportez éventuellement le rapport JSON pour comparer.',
+          cueLabel: 'Étape 4 : Vérifiez le score /1000 et exportez JSON',
+          verifyHint: 'Confirme l’affichage stable de la fiche de score et du bouton Export.',
         },
       ],
     },

@@ -1,35 +1,45 @@
 ---
-title: 快速上手与 2+2 新手引导
-description: 体验 4 步冰川陶瓷新手引导、对称 2+2 模型配置、260×44 悬浮灵动岛 + 44×44 迷你圆球、3 套离线沙盒与 --doctor/--eval。
+title: 快速上手与 3 步新手引导
+description: 体验 v0.10.0 浅水/深水视觉主题与小潜（Xiaoqian）吉祥物、3 步新手引导、悬浮灵动岛与 460px 任务面板、4 卡片快捷设置、3 套离线沙盒及 --doctor/--eval。
 icon: rocket
 ---
 
 您**无需配置任何云端 API Key，也无需授予屏幕录制权限**，即可本地完整体验 Dive Makeup 的原生 GPU 透明穿透标注、流式 DSL 解析与时间轴回放。
 
-## 1. 4 步冰川陶瓷新手引导（`v0.7.2+`）
+## 1. v0.10.0 全新 3 步新手引导
 
-首次启动时，Dive Makeup 提供清爽克制的 4 步 **冰川陶瓷** 引导流程：
+采用舒缓克制的 **浅水（Shallow Water）** 浅色 / **深水（Deep Water）** 深色海洋视觉主题与 **小潜（Xiaoqian）** 吉祥物，首次启动只需 3 步即可上手：
 
-1. **欢迎与界面语言**：确认界面语言（支持 8 种语言）与 M1 默认只读安全承诺。
-2. **屏幕与可选麦克风权限**：按需授权屏幕录制（离线沙盒免权限）与可选按住说话麦克风。
-3. **对称 2+2 模型设置**：从 **多模型 AI 平台**、**接入现有订阅 CLI**（仅官网 Direct 构建）、**本地 LLM** 或 **API Key** 四条对称路径中选择，内置按角色筛选的推荐模型标签与自定义模型 ID 输入框。
-4. **离线沙盒练习**：零网络、零密钥完成首次透明画圈体验。
+1. **权限（Permissions）**：按需授权屏幕录制（离线沙盒免权限）与可选按住说话麦克风；官网 Direct 构建也可按需授权辅助功能与输入监控以启用 `AI 自动操作`。
+2. **连接 AI（Connect AI）**：从清晰推荐的方案中选择——**多模型 AI 平台**、**本地 LLM**、**API Key** 或 **订阅 CLI 桥接**（仅官网 Direct 构建），统一由 12 平台 OS 钥匙串密钥库托管。
+3. **试一试（Try one）**：零网络、零密钥直接在 3 套内置离线矢量沙盒上体验首次透明画圈指引。
 
-![Dive Makeup v0.7.12 对称 2+2 模型设置向导](/screenshots/zh/onboarding-models.png)
+![Dive Makeup v0.10.0 3 步新手引导欢迎页](/screenshots/zh/onboarding-welcome.png)
 
-## 2. 260×44 悬浮灵动岛、44×44 迷你圆球与 IslandSheet
+## 2. 悬浮灵动岛、460px 任务面板与 4 卡片快捷设置
 
-完成引导后，桌面交互保持极简克制：
-- **悬浮灵动岛（`260×44`）**：精巧胶囊条展示会话状态、按住说话与一键急停。
-- **迷你圆球 MiniOrb（`44×44`）**：收起后可自由拖动至当前屏幕任意舒适角落。
-- **IslandSheet 快捷面板**：轻点即可展开快速设置（显示器范围、隐私模式、桌面技能入口与控制中心）。
+完成引导后，桌面始终保持清爽不打扰：
+
+- **悬浮灵动岛（`44px` 胶囊条 / `44×44` 水滴态）**：待机时 **小潜** 以 `0fps` 静息省电，聆听/思考/执行时呈现流畅微动效，按住说话与一键急停触手可及。
+- **460px 任务面板**：执行任务时平滑展开，实时展示微阶段进度（正在观察屏幕、正在执行、验证画面变化）、任务笔记与审批状态。
+- **4 卡片快捷设置**：点击灵动岛齿轮图标展开单页滚动面板，4 张卡片集中管理显示器范围、界面语言、回答风格、隐私模式与控制中心入口。
+- **3 页控制中心**：精简重构为 **`AI 与语音`**、**`安全与权限`**、**`通用`** 三大页面，设置路径一目了然。
+
+![Dive Makeup v0.10.0 悬浮灵动岛与 460px 任务面板](/screenshots/zh/task-panel-showcase.png)
+
+### 运行模式：官网 Direct 版 vs. 商店版
+
+Dive Makeup 提供 4 种运行模式：**`完全自动 | AI 自动 | 逐步审批 | 只读`**（`Full Auto | AI Auto | Approval | Read-Only`）。
+
+- **官网 Direct 构建**（GitHub `.dmg`、`.msix`、`-portable.zip`、Linux 安装包）默认处于 **`AI 自动`**（`controlled_exec` + `relaxed_safe`）并受不可绕过的 `SafetyBroker` 硬下限保护；可随时在快捷设置或灵动岛一键切回 **只读**。
+- **Mac App Store 与 Microsoft Store 商店构建** 在系统沙盒内严格保持 **M1 只读模式**。
 
 ## 3. CLI 启动与离线沙盒四步走
 
 <Steps>
   <Step>
     ### 通过 `dive-launcher` 启动
-    运行 `dive-launcher`（或打开 `DiveMakeup.app` / 开始菜单 `Dive Makeup`）。首次启动默认使用 `mock` 离线驱动并处于 `M1 只读教学` 模式：
+    运行 `dive-launcher`（或打开 `DiveMakeup.app` / 开始菜单 `Dive Makeup`）。官网 Direct 构建默认开启 `AI 自动`（可随时切回只读），商店版严格保持 `M1 只读`：
 
     ```bash
     ./bin/dive-launcher --lang zh
@@ -37,7 +47,7 @@ icon: rocket
   </Step>
   <Step>
     ### 直接进入内置离线练习沙盒
-    使用 `--sandbox` 参数在零网络环境下体验 3 套原创独立练习工作区：
+    使用 `--sandbox` 参数在零网络环境下体验 3 套原创独立矢量练习工作区：
 
     ```bash
     # 1. 社区咖啡工坊海报视觉批注
@@ -68,7 +78,7 @@ icon: rocket
   </Step>
 </Steps>
 
-## 三套内置离线沙盒说明（8 语言，`v0.7.12`）
+## 三套内置离线沙盒说明（8 语言，`v0.10.0`）
 
 | 沙盒 ID | 名称 | 验证的核心能力 |
 | :--- | :--- | :--- |
@@ -76,10 +86,11 @@ icon: rocket
 | `guide_finder` | 控件导航定位（播客调音台） | 密集控制台控件识别（`INPUT GAIN +0DB`、`NOISE GATE -42DB`、`EXPORT MASTER WAV`） |
 | `mock_form` | 表单只读稽核（差旅报销单） | 零写入前提下精准圈出 3 处异常字段（`CURRENCY: USX`、`TOTAL: -420.00`、`RECEIPT: MISSING`） |
 
-## 准备接入自己的云端模型（BYOK）或订阅 CLI？
+## 准备接入云端模型、订阅 CLI 或挑战 Arena 实时评测？
 
-验证本地标注体验后，只需三步即可接入真实多模态模型：
-1. 从悬浮灵动岛 / `IslandSheet` 或系统托盘打开 **控制中心 → 模型与密钥**。
+验证本地标注体验后，只需几步即可继续探索：
+1. 从悬浮灵动岛快捷设置或系统托盘打开 **控制中心 → AI 与语音**。
 2. 选择 **Qwen3.8-Omni-Flash-Realtime**、**Gemini 4 Live**、**OpenAI Realtime 2.1**、**OpenCode Go** 或其他服务商，将 API Key 统一保存至 **12 平台 OS 凭据密钥库**（macOS 钥匙串 / Windows 凭据管理器 / Linux Secret Service）。
 3. 官网 Direct 构建用户也可免粘贴 API Key 直接配置经验证的只读 [CLI 订阅桥接](/zh/docs/guides/cli-subscription-bridges)。
-4. 完整配置字段请参见 [配置与凭据管理](/zh/docs/getting-started/configuration)。
+4. 前往 [Skydive-Arena 基准评测](/zh/docs/benchmarks/skydive-arena) 指南，体验 30 秒真实桌面黑盒 Arena 挑战。
+5. 完整配置字段请参见 [配置与凭据管理](/zh/docs/getting-started/configuration)。

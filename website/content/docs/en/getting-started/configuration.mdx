@@ -4,7 +4,7 @@ description: Secret-free config.json Schema v1 reference, 12-platform OS Keychai
 icon: settings
 ---
 
-Dive Makeup separates non-sensitive application preferences (`config.json`) from API secrets. Configuration files are persisted atomically with `0600` permissions and strict validation.
+Dive Makeup separates non-sensitive application preferences (`config.json`, managed in **Control Center → AI & Voice**, **Safety & Permissions**, and **General**) from API secrets. Configuration files are persisted atomically with `0600` permissions and strict validation.
 
 ## Strict Secret Hygiene
 
@@ -21,7 +21,7 @@ com.webcasa.divemakeup
 - **macOS**: Stored in **macOS Keychain**.
 - **Windows**: Stored in **Windows Credential Manager** (subject to the cross-platform 2,560-byte secret length cap).
 - **Linux**: Stored in **Secret Service** (GNOME Keyring / KWallet).
-- **12-Platform Unified Vault**: Save each vendor key once inside the unified OS Keychain vault—spanning **OpenCode Go**, **MOSS**, **BigModel / Zhipu**, **ModelScope**, **Vercel AI Gateway**, and major cloud providers—and share it cleanly across roles. Separate optional isolated loopback tokens are also supported for local **AMD Lemonade** and **Apple oMLX** instances.
+- **12-Platform Unified Vault**: Manage keys under **Control Center → AI & Voice**. Save each vendor key once inside the unified OS Keychain vault—spanning **OpenCode Go**, **MOSS**, **BigModel / Zhipu**, **ModelScope**, **Vercel AI Gateway**, and major cloud providers—and share it cleanly across roles. Separate optional isolated loopback tokens are also supported for local **AMD Lemonade** and **Apple oMLX** instances.
 - **In-Memory Protection**: Runtime adapters receive a read-only `SecretReader` interface; secrets and home paths (`RedactUserHomePath`, zero-regex full-string redaction) are scrubbed from all logs, error strings, sanitized support reports, and `--doctor` output.
 
 ![Dive Makeup 12-Platform OS Keychain Key Vault](/screenshots/en/control-center-grounding.png)
@@ -63,7 +63,7 @@ You can pass a custom config file path via `./bin/dive-launcher --config /path/t
     "hard_cost_limit_usd": 5.0
   },
   "ui": {
-    "language": "zh",
+    "language": "en",
     "reduce_motion": false,
     "onboarding_completed": false,
     "pending_tcc_restart": false
@@ -84,13 +84,15 @@ You can pass a custom config file path via `./bin/dive-launcher --config /path/t
 | `doubao_model` | string (≤ 128 chars) | Default: `"1.3.0.0"` (`Doubao-Seed-Realtime-1.0` JSON V3; isolated `SecretKeyDoubaoAPIKey`). |
 | `custom_protocol` | `"openai"`, `"openai_responses"`, `"anthropic"` | `"openai_responses"` targets `/v1/responses` and enforces `"store": false` on every request. |
 
-### `planner` & `local_llm` (`v0.7.2+`)
+### `planner` & `local_llm`
 | Field | Allowed Values | Notes |
 | :--- | :--- | :--- |
 | `Planner.CLIBridge` | Verified Tier-1 / opt-in Tier-2 bridge ID | Direct builds only (ignored/hidden in Store builds). Dive Makeup **never** persists unverified CLI bridges. See [CLI Subscription Bridges](/docs/guides/cli-subscription-bridges). |
 | `Planner.CLIBridgeModel` | string | Optional per-bridge custom model ID override when your subscription tier exposes a non-default model name. |
 | `LocalLLM.OllamaBaseURL` | loopback `http://127.0.0.1:<port>` | Overrides the default Ollama endpoint (`http://127.0.0.1:11434`) when running on a custom local port. |
 | `LocalLLM.LMStudioBaseURL` | loopback `http://127.0.0.1:<port>` | Overrides the default LM Studio endpoint (`http://127.0.0.1:1234`) when running on a custom local port. |
+| `LocalLLM.LemonadeBaseURL` | loopback `http://127.0.0.1:<port>` | Overrides the default AMD Lemonade endpoint (`http://127.0.0.1:13305`) when running on a custom local port. |
+| `LocalLLM.OMLXBaseURL` | loopback `http://127.0.0.1:<port>` | Overrides the default Apple Silicon oMLX endpoint (`http://127.0.0.1:8000`) when running on a custom local port. |
 
 ### `share`
 - **`default_share_mode`**: Fail-closed zero value `ShareDisabled` (`0`). Default is `SharePinnedDisplay` (`1`, locks active display at session start). Also supports `ShareFollowActive` (`2`) and `ShareExplicitDisplays` (`3`). Single-window capture is explicitly rejected in M1 rather than silently falling back to full-screen upload.

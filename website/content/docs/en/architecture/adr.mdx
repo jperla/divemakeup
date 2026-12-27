@@ -8,14 +8,14 @@ Dive Makeup documents every load-bearing architectural boundary as versioned ADR
 
 ## ADR-0001: Architecture Baseline (v2.4)
 - **Status**: Accepted (`github.com/web-casa/divemakeup`, Apache-2.0)
-- **Language & Rendering**: Go 1.27.5 + MyGo `v1.0.0-beta.13` 100% Native GPU UI (zero WebView), `CGO_ENABLED=0` default release builds paired with `CGO_ENABLED=1 go test -race` dual-track CI.
+- **Language & Rendering**: Go 1.27.5 + **MyGo `v1.0.0-beta.14`** 100% Native GPU UI (zero WebView), `CGO_ENABLED=0` default release builds paired with `CGO_ENABLED=1 go test -race` dual-track CI.
 - **Phased Process Isolation**: `M1` single read-only desktop binary (`cmd/dive`) physically excluding write packages; `M1.5+` multi-process isolation adding `dive-broker`, `dive-approval`, `dive-supervisor`, `dive-runtime`, and `dive-mcp`.
 - **Control Plane Consistency**: Monotonic atomic `Epoch`, `InputLedger` tracking only app-owned held keys, multi-tile floating-point `CompositionLayout` coordinate transforms, and six-state action `Outcome` with zero auto-retry on `Unknown`.
 
 ## ADR-0002: M1 Read-Only Boundaries & Minimal Permissions
 - **Status**: Accepted (extended by ADR-0004)
 - **Three-Layer Security Guarantee**:
-  1. Package isolation across 4 OS/Arch targets (`cmd/dive` imports only allowlisted read-only packages; only `internal/ui` and `internal/adapters/mygo` may import `github.com/egoist/mygo`).
+  1. Package isolation across **6 OS/Arch targets** (`darwin/arm64`, `darwin/amd64`, `windows/amd64`, `windows/arm64`, `linux/amd64`, `linux/arm64`); `cmd/dive` imports only allowlisted read-only packages, and only `internal/ui` and `internal/adapters/mygo` may import `github.com/egoist/mygo`.
   2. Positive AST FFI allowlist (`Gate 2b`) on `platform/observe` and `privacy`; strict `pure-core` AST checks (`Gate 2c`) forbidding `os/exec`, `unsafe`, `syscall`, `purego`, and `golang.org/x/sys` in core packages.
   3. Application boundary keeping models and `TutorEngine` free of all write handles.
 - **Minimal Permissions**: macOS M1 requests only Screen Recording + optional Microphone; Windows M1 runs under standard Medium-integrity privileges. Accessibility, Input Monitoring, and Apple Events are strictly deferred to M1.5.

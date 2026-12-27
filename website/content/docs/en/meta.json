@@ -6,6 +6,8 @@
     "...getting-started",
     "---User Guide---",
     "...guides",
+    "---Benchmarks---",
+    "...benchmarks",
     "---Models & Free Tiers---",
     "...models",
     "---MCP & Agent Harness---",
@@ -13,6 +15,8 @@
     "---Reference---",
     "...reference",
     "---Architecture & Compliance---",
-    "...architecture"
+    "...architecture",
+    "---Releases---",
+    "changelog"
   ]
 }

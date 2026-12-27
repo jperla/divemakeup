@@ -553,6 +553,53 @@ const EN_SKILLS: LocalizedSkillCatalogMap = {
     ],
   },
 
+  'skydive-arena-challenge': {
+    title: 'Skydive-Arena Challenge',
+    summary:
+      'Pick a Core 5 task in the live Skydive-Arena browser space, copy the standardized model prompt, summon Dive Makeup’s floating island in AI Auto mode, and inspect or export the 1000-point score.',
+    appLabel: 'Skydive-Arena (Browser)',
+    whenToUse:
+      'Use when benchmarking or demoing real desktop computer-use performance against standardized tasks adapted from MiG-NJU/MiniSkydive (arXiv:2612.35593, Apache-2.0).',
+    triggerExample: 'Walk me through running a Core 5 task in Skydive-Arena and checking the 1000-point score.',
+    compatibility: 'Skydive-Arena in Chrome, Edge, Safari, Firefox, or Brave on macOS, Windows, or Linux (read-only guide mode).',
+    prerequisites: [
+      'Open https://lxysl-skydive-arena.static.hf.space in a desktop browser.',
+      'Avoid showing personal browser tabs, cookies, or account identifiers when exporting JSON reports or screenshots.',
+    ],
+    steps: [
+      {
+        title: 'Select a Core 5 Arena Task',
+        instruction:
+          'Open https://lxysl-skydive-arena.static.hf.space and select D1 Courier, C2 Studio, or E2 Desk from the 13-task lobby.',
+        cueLabel: 'Pick D1 Courier, C2 Studio, or E2 Desk',
+        verifyHint: 'Checks that the task workspace loads with Skydive Prompt, Reset, and Objective controls.',
+      },
+      {
+        title: 'Copy Standardized Model Prompt',
+        instruction:
+          'Click Skydive Prompt and choose Copy & Switch to Model so the Arena switches into clean evaluation mode.',
+        cueLabel: 'Skydive Prompt → Copy & Switch to Model',
+        verifyHint: 'Checks for Copied feedback or Model Mode state inside the Arena header.',
+      },
+      {
+        title: 'Summon Dive Makeup & Run Prompt',
+        instruction:
+          'Switch Dive Makeup to AI Auto mode, press Ctrl+Shift+Space (or Cmd+Shift+Space on macOS), paste the prompt, and submit to watch Xiaoqian operate the live canvas.',
+        cueLabel: 'Press Ctrl+Shift+Space & paste prompt',
+        verifyHint: 'Watches canvas pixel updates while Xiaoqian operates, then settles when done.',
+        shortcutMac: '⌘⇧Space',
+        shortcutWin: 'Ctrl+Shift+Space',
+      },
+      {
+        title: 'Review & Export 1000-Point Score',
+        instruction:
+          'Inspect the programmatic 1000-point settlement breakdown and optionally export the JSON report for comparison.',
+        cueLabel: 'Review 1000-point score & export JSON',
+        verifyHint: 'Checks that the 1000-point breakdown card and Export JSON button settle cleanly.',
+      },
+    ],
+  },
+
   'wordpress-permalink-ssl-check': {
     title: 'WordPress Permalink & SSL Check',
     summary:
@@ -1085,6 +1132,47 @@ const ZH_SKILLS: LocalizedSkillCatalogMap = {
     ],
   },
 
+  'skydive-arena-challenge': {
+    title: 'Skydive-Arena 桌面评测闯关',
+    summary: '打开 Hugging Face 上的 Skydive-Arena 实时评测场，选择 Core 5 任务、复制标准提示词，在 AI 自动模式下呼出悬浮灵动岛运行并查看/导出千分制评分。',
+    appLabel: 'Skydive-Arena（浏览器）',
+    whenToUse: '想用标准化桌面任务实测或演示 Dive Makeup 的真机 Computer Use 能力时使用。评测题库源自 MiG-NJU/MiniSkydive（arXiv:2612.35593，Apache-2.0）。',
+    triggerExample: '带我在浏览器里打开 Skydive-Arena 跑一道 Core 5 任务并查看千分制评分。',
+    compatibility: 'macOS、Windows、Linux 下 Chrome、Edge、Safari、Firefox 或 Brave 中的 Skydive-Arena（只读引导模式）。',
+    prerequisites: [
+      '已在桌面浏览器中打开 https://lxysl-skydive-arena.static.hf.space。',
+      '导出 JSON 或截图分享时，请注意遮挡个人标签页、Cookie 或账号信息。',
+    ],
+    steps: [
+      {
+        title: '选择 Core 5 评测任务',
+        instruction: '打开 https://lxysl-skydive-arena.static.hf.space，在 13 个任务大厅中选择 D1 Courier、C2 Studio 或 E2 Desk。',
+        cueLabel: '选择 D1 Courier、C2 Studio 或 E2 Desk',
+        verifyHint: '检测任务工作区加载出 Skydive Prompt、Reset 或 Objective 等控件。',
+      },
+      {
+        title: '复制标准模型提示词',
+        instruction: '点击 Skydive Prompt 并选择 Copy & Switch to Model，使评测场切换至干净的评测模式。',
+        cueLabel: 'Skydive Prompt → Copy & Switch to Model',
+        verifyHint: '检测页面出现 Copied 提示或切换为 Model 模式。',
+      },
+      {
+        title: '呼出 Dive Makeup 并提交任务',
+        instruction: '将 Dive Makeup 切换至 AI 自动模式，按下 Ctrl+Shift+Space（macOS 为 Cmd+Shift+Space），粘贴提示词并提交，观看小潜操作实时画布。',
+        cueLabel: '按 Ctrl+Shift+Space 并粘贴提示词',
+        verifyHint: '检测画布执行期间的像素变化并在完成后稳定。',
+        shortcutMac: '⌘⇧Space',
+        shortcutWin: 'Ctrl+Shift+Space',
+      },
+      {
+        title: '查看并导出千分制评分',
+        instruction: '查看程序化千分制结算明细，并按需导出 JSON 报告用于对比记录。',
+        cueLabel: '查看千分制评分并导出 JSON',
+        verifyHint: '检测 1000 分结算面板与导出按钮稳定显示。',
+      },
+    ],
+  },
+
   'wordpress-permalink-ssl-check': {
     title: 'WordPress 固定链接与 HTTPS 检查',
     summary: '刷新并确认 SEO 友好的「文章名」固定链接结构以修复 404，随后在站点健康中检查 HTTPS 与 SSL 状态。',
@@ -1613,6 +1701,47 @@ const ZH_TW_SKILLS: LocalizedSkillCatalogMap = {
     ],
   },
 
+  'skydive-arena-challenge': {
+    title: 'Skydive-Arena 桌面評測闖關',
+    summary: '開啟 Hugging Face 上的 Skydive-Arena 即時評測場，選擇 Core 5 任務、複製標準提示詞，在 AI 自動模式下呼出懸浮靈動島執行並檢視／匯出千分制評分。',
+    appLabel: 'Skydive-Arena（瀏覽器）',
+    whenToUse: '想透過標準化桌面任務實測或展示 Dive Makeup 的真機 Computer Use 能力時使用。評測題庫源自 MiG-NJU/MiniSkydive（arXiv:2612.35593，Apache-2.0）。',
+    triggerExample: '帶我在瀏覽器開啟 Skydive-Arena 跑一道 Core 5 任務並檢視千分制評分。',
+    compatibility: 'macOS、Windows、Linux 下 Chrome、Edge、Safari、Firefox 或 Brave 中的 Skydive-Arena（唯讀引導模式）。',
+    prerequisites: [
+      '已在桌面瀏覽器開啟 https://lxysl-skydive-arena.static.hf.space。',
+      '匯出 JSON 或截圖分享時，請留意遮蔽個人分頁、Cookie 或帳號識別資訊。',
+    ],
+    steps: [
+      {
+        title: '選擇 Core 5 評測任務',
+        instruction: '開啟 https://lxysl-skydive-arena.static.hf.space，在 13 個任務大廳中選擇 D1 Courier、C2 Studio 或 E2 Desk。',
+        cueLabel: '選擇 D1 Courier、C2 Studio 或 E2 Desk',
+        verifyHint: '偵測任務工作區載入 Skydive Prompt、Reset 或 Objective 控制項。',
+      },
+      {
+        title: '複製標準模型提示詞',
+        instruction: '點擊 Skydive Prompt 並選擇 Copy & Switch to Model，讓評測場切換至乾淨的評測模式。',
+        cueLabel: 'Skydive Prompt → Copy & Switch to Model',
+        verifyHint: '偵測頁面出現 Copied 提示或切換為 Model 模式。',
+      },
+      {
+        title: '呼出 Dive Makeup 並提交任務',
+        instruction: '將 Dive Makeup 切換至 AI 自動模式，按下 Ctrl+Shift+Space（macOS 為 Cmd+Shift+Space），貼上提示詞並提交，觀看小潛操作即時畫布。',
+        cueLabel: '按 Ctrl+Shift+Space 並貼上提示詞',
+        verifyHint: '偵測畫布執行期間的像素變化並在完成後穩定。',
+        shortcutMac: '⌘⇧Space',
+        shortcutWin: 'Ctrl+Shift+Space',
+      },
+      {
+        title: '檢視並匯出千分制評分',
+        instruction: '檢視程式化千分制結算明細，並視需要匯出 JSON 報告方便比對記錄。',
+        cueLabel: '檢視千分制評分並匯出 JSON',
+        verifyHint: '偵測 1000 分結算面板與匯出按鈕穩定顯示。',
+      },
+    ],
+  },
+
   'wordpress-permalink-ssl-check': {
     title: 'WordPress 永久連結與 HTTPS 檢查',
     summary: '重新儲存「文章名稱」永久連結以修復 404 頁面，並在網站狀態中核查 HTTPS 與 SSL 憑證健康度。',
@@ -2137,6 +2266,47 @@ const JA_SKILLS: LocalizedSkillCatalogMap = {
         instruction: '上部のデバッグツールバー（Step Over / Step Into / Continue）を使い、左側の変数・goroutine・Call Stack を確認します。',
         cueLabel: 'Variables と Call Stack を確認',
         verifyHint: 'サイドバーのデバッグ表示が更新・安定するのを待機します。',
+      },
+    ],
+  },
+
+  'skydive-arena-challenge': {
+    title: 'Skydive-Arena デスクトップ評価チャレンジ',
+    summary: 'Hugging Face 上の Skydive-Arena 評価スペースで Core 5 タスクを選び、標準プロンプトをコピーして AI 自動モードのフローティングアイランドで実行し、1000 点評価を確認・エクスポートします。',
+    appLabel: 'Skydive-Arena（ブラウザ）',
+    whenToUse: '標準化されたデスクトップタスクで Dive Makeup の Computer Use 性能を検証・デモしたいときに最適です。ベンチマークは MiG-NJU/MiniSkydive（arXiv:2612.35593、Apache-2.0）由来です。',
+    triggerExample: 'Skydive-Arena の Core 5 タスクを走らせて 1000 点評価を確認する手順を案内して。',
+    compatibility: 'macOS / Windows / Linux の Chrome・Edge・Safari・Firefox・Brave 上の Skydive-Arena（読み取り専用ガイド）。',
+    prerequisites: [
+      'デスクトップブラウザで https://lxysl-skydive-arena.static.hf.space を開いておきます。',
+      'JSON レポートやスクリーンショットを共有する際は、個人タブや Cookie・アカウント情報を写さないでください。',
+    ],
+    steps: [
+      {
+        title: 'Core 5 タスクを選択',
+        instruction: 'https://lxysl-skydive-arena.static.hf.space を開き、13 タスクのロビーから D1 Courier、C2 Studio、または E2 Desk を選びます。',
+        cueLabel: 'D1 Courier / C2 Studio / E2 Desk を選択',
+        verifyHint: 'Skydive Prompt・Reset・Objective などの操作ボタン表示を確認します。',
+      },
+      {
+        title: '標準モデルプロンプトをコピー',
+        instruction: 'Skydive Prompt をクリックし、Copy & Switch to Model を選んで評価モードに切り替えます。',
+        cueLabel: 'Skydive Prompt → Copy & Switch to Model',
+        verifyHint: 'Copied 表示または Model モードへの切り替えを検出します。',
+      },
+      {
+        title: 'Dive Makeup を呼び出して実行',
+        instruction: 'Dive Makeup を AI 自動モードに切り替え、Ctrl+Shift+Space（macOS は Cmd+Shift+Space）で呼び出してプロンプトを貼り付け・送信します。',
+        cueLabel: 'Ctrl+Shift+Space で呼び出し・貼り付け',
+        verifyHint: 'ライブキャンバスの変化と実行完了後の安定を検出します。',
+        shortcutMac: '⌘⇧Space',
+        shortcutWin: 'Ctrl+Shift+Space',
+      },
+      {
+        title: '1000 点評価を確認・エクスポート',
+        instruction: 'プログラムによる 1000 点の内訳を確認し、必要に応じて比較用の JSON レポートをエクスポートします。',
+        cueLabel: '1000 点評価確認・JSON エクスポート',
+        verifyHint: 'スコア内訳カードと Export ボタンの表示安定を確認します。',
       },
     ],
   },

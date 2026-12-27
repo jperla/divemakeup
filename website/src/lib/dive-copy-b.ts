@@ -3,12 +3,22 @@ import type { DiveCopy } from './dive-copy-types';
 export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
   de: {
     hero: {
-      title: 'Sag es.',
-      titleAccent: 'Sieh, wie es passiert.',
+      title: 'Vollautomatischer KI-Computer-Use,',
+      titleAccent: 'in einem einzigen Satz.',
       sub: 'Dive Makeup ist ein Desktop-KI-Begleiter in einer kleinen schwebenden Insel. Er zeigt dir, wo du klicken musst, oder erledigt es vor deinen Augen. Open Source für macOS, Windows und Linux.',
       download: 'Herunterladen',
       github: 'Auf GitHub ansehen',
       meta: 'Apache-2.0 · Eigenes Modell · 8 Sprachen',
+      points: [
+        'Sprechen oder Strg+Umschalt+Leertaste',
+        'Zeigt oder handelt auf deinem echten Desktop',
+        'Esc stoppt in einer Millisekunde',
+      ],
+      tasks: [
+        { label: 'Downloads sortieren', windowTitle: 'Downloads', rows: ['Q4-Rechnung.pdf', 'design-spec.fig', 'beleg-nov.png'], action: 'Verschiebe nach /Finanzen…', done: '3 Dateien sortiert' },
+        { label: 'Antwort entwerfen', windowTitle: 'Mail · Posteingang', rows: ['Lin — Release-Fenster', 'Sam — Icon-Größen', 'Abrechnung — Beleg'], action: 'Öffne Antwort…', done: 'Entwurf bereit' },
+        { label: 'Einstellung einkreisen', windowTitle: 'Systemeinstellungen', rows: ['Display & Farbe', 'Bildschirmaufnahme', 'Mikrofon'], action: 'Markiere Zeile…', done: 'Hier klicken' },
+      ],
     },
     map: {
       title: 'Alles, was es kann, auf einer Seite',
@@ -44,7 +54,7 @@ export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
           { t: 'Kostenlimit', d: 'Warnung und feste Obergrenze je Sitzung.' },
         ] },
         { name: 'Erweitern', items: [
-          { t: '13 Desktop-Skills', d: 'Signierte Anleitungen für bekannte Apps.' },
+          { t: '14 Desktop-Skills', d: 'Signierte Anleitungen für bekannte Apps.' },
           { t: 'Eigene aufnehmen', d: 'Aus einem Ablauf wird ein Skill.' },
           { t: 'MCP 2.0', d: 'Claude, Cursor oder Codex sehen deinen Bildschirm.' },
           { t: 'Open Source', d: 'Apache-2.0, in Go geschrieben.' },
@@ -105,7 +115,7 @@ export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
     extend: {
       title: 'Mach es zu deinem',
       sub: 'Skills, ein MCP-Server und ein Verlauf aller Schritte.',
-      skills: { t: '13 Desktop-Skills', d: 'Signierte Schritt-Anleitungen für Excel, Figma, OBS, Docker und mehr.' },
+      skills: { t: '14 Desktop-Skills', d: 'Signierte Schritt-Anleitungen für Excel, Figma, OBS, Docker und mehr.' },
       skillsLink: 'Skills ansehen',
       mcp: { t: 'MCP-2.0-Server', d: 'Claude Desktop, Cursor, Codex oder OpenCode mit einem Schnipsel verbinden.' },
       replay: { t: 'Verlauf und Rückgängig', d: 'Die letzte Aufgabe abspielen oder Umkehrbares ohne Modellaufruf zurücknehmen.' },
@@ -113,12 +123,24 @@ export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
   },
   ko: {
     hero: {
-      title: '말 한마디면,',
-      titleAccent: '눈앞에서 해냅니다.',
+      title: '전자동 AI 컴퓨터 조작,',
+      rubyTarget: 'AI 컴퓨터 조작',
+      rubyNote: 'Computer Use',
+      titleAccent: '말 한마디면 끝.',
       sub: 'Dive Makeup은 작은 플로팅 아일랜드에 사는 데스크톱 AI입니다. 어디를 눌러야 하는지 표시해 주거나, 보는 앞에서 대신 해 줍니다. 오픈소스이며 macOS, Windows, Linux를 지원합니다.',
       download: '다운로드',
       github: 'GitHub에서 보기',
       meta: 'Apache-2.0 · 모델 선택 자유 · 8개 언어',
+      points: [
+        '말하거나 Ctrl+Shift+Space 누르기',
+        '실제 화면에서 가리켜 주거나 대신 실행',
+        'Esc 키로 밀리초 단위 즉시 정지',
+      ],
+      tasks: [
+        { label: '다운로드 정리', windowTitle: '다운로드', rows: ['Q4-청구서.pdf', 'design-spec.fig', '영수증-11월.png'], action: '/재무 폴더로 이동 중…', done: '3개 정리 완료' },
+        { label: '답장 초안', windowTitle: '메일 · 받은편지함', rows: ['지민 — 배포 일정', '현우 — 아이콘 크기', '청구 — 결제 영수증'], action: '답장 창 여는 중…', done: '초안 준비됨' },
+        { label: '설정 위치 안내', windowTitle: '시스템 설정', rows: ['디스플레이 및 색상', '화면 기록', '마이크 권한'], action: '항목 강조 표시 중…', done: '여기를 클릭' },
+      ],
     },
     map: {
       title: '할 수 있는 일을 한 페이지에',
@@ -154,7 +176,7 @@ export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
           { t: '비용 한도', d: '세션별 경고와 상한.' },
         ] },
         { name: '확장하기', items: [
-          { t: '데스크톱 스킬 13개', d: '인기 앱의 서명된 단계 가이드.' },
+          { t: '데스크톱 스킬 14개', d: '인기 앱의 서명된 단계 가이드.' },
           { t: '직접 녹화', d: '작업 흐름을 스킬로.' },
           { t: 'MCP 2.0', d: 'Claude, Cursor, Codex가 화면을 봅니다.' },
           { t: '오픈소스', d: 'Apache-2.0, Go로 작성.' },
@@ -215,7 +237,7 @@ export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
     extend: {
       title: '내 방식대로',
       sub: '스킬, MCP 서버, 작업 타임라인.',
-      skills: { t: '데스크톱 스킬 13개', d: 'Excel, Figma, OBS, Docker 등의 서명된 가이드.' },
+      skills: { t: '데스크톱 스킬 14개', d: 'Excel, Figma, OBS, Docker 등의 서명된 가이드.' },
       skillsLink: '스킬 둘러보기',
       mcp: { t: 'MCP 2.0 서버', d: '설정 한 조각으로 Claude Desktop, Cursor, Codex, OpenCode 연결.' },
       replay: { t: '다시보기와 취소', d: '최근 작업을 단계별로 다시 보고, 모델 호출 없이 되돌립니다.' },
@@ -223,12 +245,22 @@ export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
   },
   es: {
     hero: {
-      title: 'Dilo.',
-      titleAccent: 'Míralo hacerse.',
+      title: 'Computer Use de IA automático,',
+      titleAccent: 'en una sola frase.',
       sub: 'Dive Makeup es un asistente de IA de escritorio que vive en una pequeña isla flotante. Te señala dónde hacer clic, o lo hace por ti mientras miras. Código abierto para macOS, Windows y Linux.',
       download: 'Descargar',
       github: 'Ver en GitHub',
       meta: 'Apache-2.0 · Tu propio modelo · 8 idiomas',
+      points: [
+        'Habla o pulsa Ctrl+Mayús+Espacio',
+        'Señala o actúa en tu escritorio real',
+        'Esc detiene todo en un milisegundo',
+      ],
+      tasks: [
+        { label: 'Ordenar descargas', windowTitle: 'Descargas', rows: ['Factura-T4.pdf', 'design-spec.fig', 'recibo-nov.png'], action: 'Moviendo a /Finanzas…', done: '3 elementos listos' },
+        { label: 'Borrador de respuesta', windowTitle: 'Correo · Entrada', rows: ['Lin — Ventana de versión', 'Sam — Tamaño de iconos', 'Facturación — Recibo'], action: 'Abriendo respuesta…', done: 'Borrador listo' },
+        { label: 'Marcar ajuste', windowTitle: 'Ajustes del sistema', rows: ['Pantalla y color', 'Grabación de pantalla', 'Micrófono'], action: 'Resaltando fila…', done: 'Haz clic aquí' },
+      ],
     },
     map: {
       title: 'Todo lo que hace, en una página',
@@ -264,7 +296,7 @@ export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
           { t: 'Límite de gasto', d: 'Aviso y tope por sesión.' },
         ] },
         { name: 'Amplíalo', items: [
-          { t: '13 habilidades', d: 'Guías firmadas para apps populares.' },
+          { t: '14 habilidades', d: 'Guías firmadas para apps populares.' },
           { t: 'Graba las tuyas', d: 'Convierte un recorrido en habilidad.' },
           { t: 'MCP 2.0', d: 'Claude, Cursor o Codex ven tu pantalla.' },
           { t: 'Código abierto', d: 'Apache-2.0, escrito en Go.' },
@@ -325,7 +357,7 @@ export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
     extend: {
       title: 'Hazlo tuyo',
       sub: 'Habilidades, un servidor MCP y el historial de cada paso.',
-      skills: { t: '13 habilidades de escritorio', d: 'Guías firmadas para Excel, Figma, OBS, Docker y más.' },
+      skills: { t: '14 habilidades de escritorio', d: 'Guías firmadas para Excel, Figma, OBS, Docker y más.' },
       skillsLink: 'Ver habilidades',
       mcp: { t: 'Servidor MCP 2.0', d: 'Conecta Claude Desktop, Cursor, Codex u OpenCode con un fragmento.' },
       replay: { t: 'Repaso y deshacer', d: 'Repasa la última tarea paso a paso, o revierte lo reversible sin llamar al modelo.' },
@@ -333,12 +365,22 @@ export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
   },
   fr: {
     hero: {
-      title: 'Dites-le.',
-      titleAccent: 'Regardez-le se faire.',
+      title: 'Computer Use IA tout automatique,',
+      titleAccent: 'en une seule phrase.',
       sub: 'Dive Makeup est un compagnon IA de bureau qui vit dans un petit îlot flottant. Il vous montre où cliquer, ou le fait sous vos yeux. Open source pour macOS, Windows et Linux.',
       download: 'Télécharger',
       github: 'Voir sur GitHub',
       meta: 'Apache-2.0 · Votre modèle · 8 langues',
+      points: [
+        'Parlez ou appuyez sur Ctrl+Maj+Espace',
+        'Montre ou agit sur votre vrai bureau',
+        'Échap arrête tout en une milliseconde',
+      ],
+      tasks: [
+        { label: 'Trier les téléchargements', windowTitle: 'Téléchargements', rows: ['Facture-T4.pdf', 'design-spec.fig', 'recu-nov.png'], action: 'Déplacement vers /Finances…', done: '3 fichiers triés' },
+        { label: 'Brouillon de réponse', windowTitle: 'Mail · Réception', rows: ['Lin — Fenêtre de sortie', 'Sam — Tailles d’icônes', 'Facturation — Reçu'], action: 'Ouverture de la réponse…', done: 'Brouillon prêt' },
+        { label: 'Entourer un réglage', windowTitle: 'Réglages Système', rows: ['Écran et couleur', 'Enregistrement de l’écran', 'Microphone'], action: 'Mise en évidence…', done: 'Cliquez ici' },
+      ],
     },
     map: {
       title: 'Tout ce qu’il fait, sur une page',
@@ -374,7 +416,7 @@ export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
           { t: 'Plafond de dépense', d: 'Alerte et limite par session.' },
         ] },
         { name: 'Étendre', items: [
-          { t: '13 compétences', d: 'Guides signés pour des applis courantes.' },
+          { t: '14 compétences', d: 'Guides signés pour des applis courantes.' },
           { t: 'Enregistrez les vôtres', d: 'Un parcours devient une compétence.' },
           { t: 'MCP 2.0', d: 'Claude, Cursor ou Codex voient votre écran.' },
           { t: 'Open source', d: 'Apache-2.0, écrit en Go.' },
@@ -435,7 +477,7 @@ export const DIVE_COPY_B: Record<'de' | 'ko' | 'es' | 'fr', DiveCopy> = {
     extend: {
       title: 'Faites-en le vôtre',
       sub: 'Compétences, serveur MCP et historique de chaque étape.',
-      skills: { t: '13 compétences bureau', d: 'Guides signés pour Excel, Figma, OBS, Docker, etc.' },
+      skills: { t: '14 compétences bureau', d: 'Guides signés pour Excel, Figma, OBS, Docker, etc.' },
       skillsLink: 'Voir les compétences',
       mcp: { t: 'Serveur MCP 2.0', d: 'Reliez Claude Desktop, Cursor, Codex ou OpenCode avec un extrait.' },
       replay: { t: 'Revoir et annuler', d: 'Revoyez la dernière tâche, ou annulez le réversible sans appeler le modèle.' },

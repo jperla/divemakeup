@@ -1,15 +1,16 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
-import { latestReleaseUrl, latestVersion, repoUrl } from '@/lib/shared';
+import { latestReleaseUrl } from '@/lib/shared';
 import { SITE_LOCALE_META, type SiteLocale } from '@/lib/site-locales';
 import type { HomeLocaleCopy } from '@/lib/home-i18n-types';
 import type { TheaterCopy } from '@/lib/dive-scenarios';
 import type { DiveCopy } from '@/lib/dive-copy-types';
 import { Theater } from './theater';
+import { HomeHero } from './home-hero';
 
 const MCP_SNIPPET = `{
   "mcpServers": {
@@ -80,23 +81,7 @@ export function DiveHome({
     <div className="dm-page min-h-screen bg-dm-canvas text-dm-ink">
       <SiteHeader locale={locale} activePage="home" />
 
-      <section id="surface" className="px-5 pt-14 sm:px-6 sm:pt-20">
-        <div className="mx-auto max-w-[880px] text-center">
-          <h1 className="text-balance text-[clamp(2.5rem,6.4vw,4.6rem)] leading-[1.08] font-semibold tracking-[-0.035em]">
-            {dive.hero.title} <span className="dm-underline">{dive.hero.titleAccent}</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-balance text-[17px] leading-[1.7] text-dm-ink-2">{dive.hero.sub}</p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <DownloadButton label={dive.hero.download} />
-            <a href={repoUrl} target="_blank" rel="noreferrer" className="dm-button-quiet">
-              {dive.hero.github}
-            </a>
-          </div>
-          <p className="mt-4 text-[13px] text-dm-muted">
-            {dive.hero.meta} · v{latestVersion}
-          </p>
-        </div>
-      </section>
+      <HomeHero dive={dive} />
 
       <section id="live-demo" className="scroll-mt-20 px-5 pt-16 pb-20 sm:px-6">
         <div className="mx-auto max-w-[1160px]">
@@ -282,20 +267,6 @@ function Section({ id, soft = false, title, sub, children }: { id: string; soft?
         {children}
       </div>
     </section>
-  );
-}
-
-function DownloadButton({ label }: { label: string }) {
-  const [os, setOs] = useState('');
-  useEffect(() => {
-    const agent = navigator.userAgent;
-    setOs(/Mac OS X|Macintosh/.test(agent) && !/iPhone|iPad/.test(agent) ? 'macOS' : /Windows/.test(agent) ? 'Windows' : /Linux/.test(agent) && !/Android/.test(agent) ? 'Linux' : '');
-  }, []);
-  return (
-    <a href={latestReleaseUrl} target="_blank" rel="noreferrer" className="dm-button">
-      {label}
-      {os && <span className="opacity-75">· {os}</span>}
-    </a>
   );
 }
 

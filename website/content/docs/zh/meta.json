@@ -6,6 +6,8 @@
     "...getting-started",
     "---使用指南---",
     "...guides",
+    "---评测与基准---",
+    "...benchmarks",
     "---模型与免费额度---",
     "...models",
     "---MCP 与开放生态---",
@@ -13,6 +15,8 @@
     "---命令与语法参考---",
     "...reference",
     "---架构与合规---",
-    "...architecture"
+    "...architecture",
+    "---版本更新---",
+    "changelog"
   ]
 }

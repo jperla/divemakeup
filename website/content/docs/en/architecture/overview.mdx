@@ -4,7 +4,7 @@ description: Seven-binary defense-in-depth separation, Zero-MyGo core, and mutua
 icon: layers
 ---
 
-Dive Makeup decouples its MyGo GPU interface from a **Zero-MyGo pure-Go core** (`CGO_ENABLED=0` across `darwin/arm64`, `darwin/amd64`, `windows/amd64`, and `windows/arm64`). Write capabilities are isolated across seven sibling executables communicating over mutually authenticated local Unix domain sockets.
+Dive Makeup decouples its MyGo GPU interface from a **Zero-MyGo pure-Go core** (`CGO_ENABLED=0` across 6 OS/Arch targets: `darwin/arm64`, `darwin/amd64`, `windows/amd64`, `windows/arm64`, `linux/amd64`, and `linux/arm64`). Write capabilities are isolated across seven sibling executables communicating over mutually authenticated local Unix domain sockets.
 
 ![Dive Makeup multi-process defense-in-depth architecture](/diagrams/en/architecture.svg)
 
@@ -18,7 +18,7 @@ Dive Makeup decouples its MyGo GPU interface from a **Zero-MyGo pure-Go core** (
 | `cmd/dive-approval` | Minimal persistent isolated approval dialog (armed pointer click only; keyboard activation blocked) | Gate 3 (Zero DSL, UI, `uiclient`, launcher, Broker, Executor, Store) |
 | `cmd/dive-supervisor` | Independent broker watchdog & crash-recovery `InputLedger` key releaser (outside Windows Job Object) | Gate 1 (Zero-MyGo) + release-only executor path |
 | `cmd/dive-runtime` | Dual-engine proposer (Realtime Tutor + Classic OpenAI/Anthropic-compat planner with L0–L3 Decision Engine) | Gate 1 (Zero-MyGo) + Gate 2e (Zero Broker/Executor/Store) |
-| `cmd/dive-mcp` | Official Go MCP SDK (`stdio`) server exposing 8 safe desktop & VFS tools | Gate 1 (Zero-MyGo) + Gate 2e + pure JSON-RPC `stdout` |
+| `cmd/dive-mcp` | Official Go MCP SDK (`stdio`) server exposing **10** safe desktop & VFS tools | Gate 1 (Zero-MyGo) + Gate 2e + pure JSON-RPC `stdout` |
 
 ## Defense-in-Depth Local IPC (`internal/ipc`)
 

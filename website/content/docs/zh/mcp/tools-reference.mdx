@@ -4,7 +4,7 @@ description: Dive Makeup MCP 服务端（divemakeup-mcp）全部 10 个标准工
 icon: widget
 ---
 
-Dive Makeup MCP 服务端（`divemakeup-mcp`，已更新至 `v0.10.1`）共暴露 **10 个工具**，全部经由认证本地 IPC 转发给 `SafetyBroker` 统一裁决。
+Dive Makeup MCP 服务端（`divemakeup-mcp`，已更新至 `v0.10.0`）共暴露 **10 个工具**，全部经由认证本地 IPC 转发给 `SafetyBroker` 统一裁决。
 
 <Callout type="info" title="服务端权威裁决原则">
   MCP `ToolAnnotations`（`ReadOnlyHint`、`DestructiveHint`、`IdempotentHint`）仅作为客户端交互提示。`SafetyBroker` 始终根据操作系统对等进程凭证盖章 `VerifiedPrincipal`，并在服务端强制执行风险评级、隔离审批与 VFS ACL。
@@ -33,7 +33,7 @@ Dive Makeup MCP 服务端（`divemakeup-mcp`，已更新至 `v0.10.1`）共暴�
 
 ---
 
-### `divemakeup_observe`（`v0.10.0`）
+### `divemakeup_observe`
 采集最新桌面观察帧，并由 **`SafetyBroker` 权威签发单次 30 秒有效观察令牌**（`observation_id`），用于安全锚定后续动作，杜绝客户端伪造帧 ID。
 - **注解**：`ReadOnlyHint: true`、`OpenWorldHint: false`
 - **入参**：

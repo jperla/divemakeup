@@ -1,0 +1,85 @@
+---
+title: Changelog
+description: Milestone-by-milestone release history for Dive Makeup, from Foundation (v0.5.0) through Deep/Shallow Water & Skydive-Arena (v0.10.0).
+icon: git
+---
+
+Release binaries and `SHA256SUMS.txt` are published exclusively on [GitHub Releases](https://github.com/web-casa/divemakeup/releases).
+
+## Docs & Registry Update (`2026-12-28`, post-`v0.10.0`)
+
+- **14th Official Signed Desktop Skill (`skydive-arena-challenge`)**: Added an Ed25519-signed read-only coaching pack for the live [Skydive-Arena](/docs/benchmarks/skydive-arena) browser challenge ([open skill](/skills/skydive-arena-challenge)).
+- **New Docs Pages**: Published the full `Skydive-Arena` real-OS benchmark report and this milestone changelog on `dive.makeup`.
+
+---
+
+## `v0.10.0` (`2026-12-27`)
+
+Major release combining the **Deep/Shallow Water** visual redesign and **Xiaoqian (小潜)** mascot (`#38`), the **Append-Only KV-Cache + System-1/2 Reflector** engine validated on real **Windows 11 `Skydive-Arena`**, faster voice-to-action with 4-beat feedback, long-horizon Computer Use reliability, `SECURITY.md` disclosure policy, and fixes across `#28` and `#32`–`#37`. *(Includes all work from untagged `v0.9.2` and `v0.9.3` dev commits.)*
+
+- **Deep/Shallow Water UI & Xiaoqian Mascot (`#38`)**: Calm Light/Dark ocean surfaces, `0fps` idle-rest mascot and unified app/tray icons, layered sea Onboarding with one recommended AI choice, vector practice sheets, and a 4-card Quick Settings drawer (inline language selector, Response Style, DeepSeek · Flash preset, preserved `custom.api_key` Keychain slot).
+- **KV-Cache Prefix Flow, Reflector & `Skydive-Arena` Results**: `MaxInPrefixImages=2` + `64f / 32 MiB` rolling quota, same-prefix low-think Reflector, `obsgrid:v2` repeat guard, `wait` 2×2 motion contact sheet, `wait_until_ms` / `hold` / `waypoints`, and Windows 11 Core 5 scores (`GLM-5.4` **`443.00`**, `DeepSeek-V4.1-Flash` **`416.60`** peak / `342.10` mean, `MiniMax-M4` **`319.20`**). See [Skydive-Arena Benchmark](/docs/benchmarks/skydive-arena).
+- **Faster Voice-to-Action & 4-Beat Micro-Feedback**: PTT coalescer bypass, concurrent capture + STT, `120ms` fenced `SpeculativeSTT`, `~60ms` `EarconAck`, 30fps executing sweep, heard-word echo, and optional spoken cue toggle.
+- **Long-Horizon CUA & Hardening**: Set-of-Marks (48 AX controls), redacted milestones, `15 → 25` dynamic steps, fail-closed `0600` checkpoints with **Continue (+15 steps)**, `inspect_roi` Q90 zoom crops, scoped Local Data & Privacy Cleanup, live Hotkey test-before-persist, OpenAI `gpt-5*`/`gpt-6*`/`o1`/`o3`/`o4*` compatibility, and SignPath `test-signing` CI preparation.
+- **Community & Platform Fixes (`#28`, `#32`–`#37`)**: Linux Wayland Portal `SelectSources`/restore-token & non-blocking releases (`#28`); Windows same-IL `LLMHF_INJECTED` self-takeover, DXGI timeout frame caching, key aliases & `-classic-ui-lang` (`#32`); QuickInput `Enter` submit (`#33`); Scoped `WindowLock` MCP `#0F172A` masking (`#34`); `NotifyNewTurnStarted()` ordering (`#35`); macOS background sensitive `SCWindow` exclusion (`#36`); and `HasPrimaryAPIKey` OpenCode Go status (`#37`).
+
+[View on GitHub Releases →](https://github.com/web-casa/divemakeup/releases/tag/v0.10.0)
+
+---
+
+## `v0.9.3` *(development milestone shipped in `v0.10.0`)*
+
+`v0.9.3` was never tagged separately on GitHub Releases. Its core commits (`f189e9c`–`fc6d05d`) introduced the **Append-Only KV-Cache**, **System-1/2 Same-Prefix Reflector**, `wait` 2×2 motion contact sheets, Windows 11 `31-bit` `SourceTag` truncation fix, dual-track `[0..1000]` VLM coordinate normalization, and `tools/dive-eval` — all published in **`v0.10.0`**.
+
+---
+
+## `v0.9.0` – `v0.9.2` (`2026-12-24`)
+
+*(`v0.9.2` was never tagged separately; its changes rolled directly into `v0.10.0`.)*
+
+- **`v0.9.1` — Cross-Platform Capture, Wayland Portal, LAN HTTP & Personal Instructions**: Windows 10 legacy iGPU all-black DXGI → GDI `BitBlt` fallback (`#30`); Linux KDE Wayland Portal first-call `PrepareCapture` & `restore_token` persistence (`#23`); controlled `wayland-desktop` MCP dispatch (`#28`); opt-in RFC1918 LAN HTTP toggle (`#29`); symlink-hardened `instructions.md` editor (2,000-char cap, secret redaction); bounded `+2` dynamic step extension; and closed-`stderr` / `SIGPIPE` resilience.
+- **`v0.9.0` — Nordic Sculpted Ceramic Redesign**: Light/Dark matte ceramic + Klein Cobalt palette (superseded by Deep/Shallow Water in `v0.10.0`), 3-state Floating Island, unified `460px` Task Panel with Replay & LIFO Undo, 3-tab Control Center, 3-step horizontal Onboarding, and 12 original illustrations across 8 locales.
+
+[View `v0.9.0`–`v0.9.1` on GitHub Releases →](https://github.com/web-casa/divemakeup/releases)
+
+---
+
+## `v0.8.0` (`2026-12-23`)
+
+- **Skylight VoiceSea Floating Island**: Deep-water glass capsule with 3-layer real-time RMS Bézier wave ribbons, live `heardTail` echo, and generation-guarded `AwaitingReply` thinking bridge.
+- **First-Class MOSS Platform (`api.mosi.cn`)**: One-key activation for `nex-n2.6`, `moss-transcribe-diarize-pro` STT, and `moss-tts-2.0-flash-preview` with pure-Go `48kHz → 24kHz` PCM16 resampling and 5 public voices.
+- **Live Cloud `/v1/models` Discovery**: On-demand discovery across OpenAI-compat, Anthropic, and Ollama with 8-locale capability micro-badges and smart paste-key prefix auto-switching.
+
+[View on GitHub Releases →](https://github.com/web-casa/divemakeup/releases/tag/v0.8.0)
+
+---
+
+## `v0.7.8` – `v0.7.15` (`2026-12-21` – `2026-12-23`)
+
+- **`v0.7.15`**: Zero-LLM web-app URL routing (`Gmail`, `YouTube`, `GitHub`, `Notion`, `Figma`) with `[open_app_not_found]` Planner recovery, 7-code zero-PII privacy pause reasons, 4-in-1 `Check my computer` (`Test Vision`, `Copy Summary`, `Practice Approval`), mic selector + 6s test, `SegmentCoalescer`, 8-locale LIFO `"Undo that"`, 2-step hover + `"Click it"`, and Windows 11 `SM_SWAPBUTTON` / `EcoQoS` / MPO hardening.
+- **`v0.7.14`**: Linux Wayland fractional scaling (`1.25×`–`1.75×`) via pure-Go `zxdg_output_manager_v1` and `"Entire Workspace"` union stream authorization (`#23`).
+- **`v0.7.13`**: First-run `AI Auto` preselection, fail-closed corrupt-config recovery, SQLite `secure_delete` physical erase, and `llama.cpp` resumable download/startup hardening.
+- **`v0.7.12`**: 3-layer browser-targeted `open_url` routing (`Action.App`), `One window only` URL scope enforcement, localization-immune `proc_pidpath` detection, HTTP `413` adaptive retry, and native `node24` GitHub Actions workflows.
+- **`v0.7.11`**: Hybrid Tap/Hold-to-Talk voice overhaul, 3-stage live feedback, transparent WebSocket auto-reconnect, macOS Stage Manager & Lockdown Mode fixes, and `220ms` click post-verification (`#18`).
+- **`v0.7.10`**: Full-duplex voice 4-piece guard, 9-line directional scroll verification, `One window only` scope lock, chunked typing physical-key yield, Windows `GetWindowBand` UAC yield, MCP `divemakeup_observe`, and offline `SenseVoice-Small int8` (~166 MB) STT.
+- **`v0.7.9`**: 4-mode Operation Safety (`Full Auto`, `AI Auto`, `Ask First`, `Read-Only`), 60fps mouse-following AI cursor companion, Windows 11 MSIX & multi-instance `--mcp-stdio` pool isolation, OpenCode Go preset, and macOS post-approval focus recovery (`#16`–`#18`).
+- **`v0.7.8`**: Broker-audited `open_url` / `open_app`, micro-batches (`actions[1..4]`), Top-40 AX control index, FluidCursor 2D comet motion, `<30ms` 8-locale stop-by-voice, `<250ms` 0-token micro-commands, macOS `excludingApplications` & `UCKeyTranslate`, and Linux pure-Go Wayland/X11 execution preview.
+
+---
+
+## `v0.7.0` – `v0.7.6` (`2026-12-20` – `2026-12-21`)
+
+- **`v0.7.6`**: Direct builds default to `AI Auto` (`relaxed_safe`) with hard Broker safety floors; inline mode switchers everywhere; one-click macOS Accessibility / Input Monitoring prompts.
+- **`v0.7.5`**: LiveBar controlled execution E2E with durable approval continuation, Qwen Realtime tooling, instant local download cancel, and pure-transparent macOS UI.
+- **`v0.7.4`**: Logo-echoing AI Action Cursor & 270° guidance ring with zero-plaintext `Typing` badge and 4-level motion intensity.
+- **`v0.7.3`**: Native pure-Go Linux M1 read-only Wayland/X11 capture (`#14`), idle mic auto-start, proxy env support, and reasoning-model `max_tokens` headroom.
+- **`v0.7.0` – `v0.7.2`**: Floating Island (`260×44` + `44×44` MiniOrb), 10-platform OS Keychain Vault, out-of-process CLI subscription bridges (`!mas && !msstore`), 8-locale tutoring (`#11`), and macOS display auto-pruning (`#12`).
+
+---
+
+## `v0.5.0` – `v0.6.0` (`2026-12-19` – `2026-12-20`)
+
+- **`v0.6.0` — Desktop Skills Ecosystem & Dual-Store Readiness**: Shipped **13 official Apache-2.0, read-only (`guide_only`), Ed25519-signed Desktop Skills** (`agentskills.io` `SKILL.md` compatible), interactive **Record a Skill**, explicit third-party cloud AI consent gate, Mac App Store (`0-SPI`) packaging, and Microsoft Store (`WACK 24/24`) pipeline.
+- **`v0.5.0` – `v0.5.4` — 5-Backend Local Engine & Protocol Hardening**: Embedded managed `llama-server`, Ollama, LM Studio, **AMD Lemonade Server**, and **Apple Silicon oMLX**; Doubao-Seed-Realtime-1.0 & OpenAI `/v1/responses`; pure-Go 2× `inspect` zoom-crop; macOS session-lock key fix (`#7`–`#10`); and Linux Wayland GlobalShortcuts decoupling.
+
+For earlier foundational releases (`v0.2.0`–`v0.4.2`), see [GitHub Releases](https://github.com/web-casa/divemakeup/releases).

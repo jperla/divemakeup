@@ -1,13 +1,25 @@
 export type Item = { t: string; d: string };
 
+export interface HeroTaskCopy {
+  label: string;
+  windowTitle: string;
+  rows: [string, string, string];
+  action: string;
+  done: string;
+}
+
 export interface DiveCopy {
   hero: {
     title: string;
+    rubyTarget?: string;
+    rubyNote?: string;
     titleAccent: string;
     sub: string;
     download: string;
     github: string;
     meta: string;
+    points: [string, string, string];
+    tasks: [HeroTaskCopy, HeroTaskCopy, HeroTaskCopy];
   };
   map: { title: string; sub: string; groups: { name: string; items: Item[] }[] };
   ways: { title: string; sub: string; doTitle: string; doBody: string; showTitle: string; showBody: string };

@@ -26,13 +26,13 @@ func TestAllOfficialCatalogSkills(t *testing.T) {
 	if len(starterDirs) != 6 {
 		t.Fatalf("expected 6 starter skills, got %d (%v)", len(starterDirs), starterDirs)
 	}
-	if len(catalogDirs) != 7 {
-		t.Fatalf("expected 7 catalog skills, got %d (%v)", len(catalogDirs), catalogDirs)
+	if len(catalogDirs) != 8 {
+		t.Fatalf("expected 8 catalog skills, got %d (%v)", len(catalogDirs), catalogDirs)
 	}
 
 	allDirs := append(append([]string(nil), starterDirs...), catalogDirs...)
-	if len(allDirs) != 13 {
-		t.Fatalf("expected 13 total official skills, got %d", len(allDirs))
+	if len(allDirs) != 14 {
+		t.Fatalf("expected 14 total official skills, got %d", len(allDirs))
 	}
 
 	canvas := domain.Rect{X: 0, Y: 0, Width: 1440, Height: 900}

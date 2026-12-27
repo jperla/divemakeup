@@ -9,7 +9,7 @@ type officialSkillDisplayCopy struct {
 	Description locale8
 }
 
-// officialSkillsCatalogI18n maps all 6 embedded starter skills and all 7 community catalog
+// officialSkillsCatalogI18n maps all 6 embedded starter skills and all 8 community catalog
 // skills by their canonical slug to natural 8-language titles and descriptions.
 var officialSkillsCatalogI18n = map[string]officialSkillDisplayCopy{
 	// --- 6 Starter Built-in Skills (internal/skills/starter/*/SKILL.md) ---
@@ -146,7 +146,7 @@ var officialSkillsCatalogI18n = map[string]officialSkillDisplayCopy{
 		},
 	},
 
-	// --- 7 Community Catalog Skills (catalog/skills/*/SKILL.md) ---
+	// --- 8 Community Catalog Skills (catalog/skills/*/SKILL.md) ---
 	"cloudflare-dashboard-dns-ssl-check": {
 		Title: locale8{
 			zh: "Cloudflare DNS 与 SSL 检查",
@@ -277,6 +277,28 @@ var officialSkillsCatalogI18n = map[string]officialSkillDisplayCopy{
 			ko: "OBS Studio 오디오 믹서에서 마이크 소스에 노이즈 억제 필터(RNNoise 또는 Speex)를 추가해 팬 및 키보드 소음을 줄이도록 안내합니다.",
 			es: "Te guía paso a paso en OBS Studio para añadir y ajustar un filtro de supresión de ruido (RNNoise o Speex) al micrófono en el mezclador.",
 			fr: "Vous guide étape par étape dans OBS Studio pour ajouter et régler un filtre de suppression de bruit (RNNoise ou Speex) sur le microphone dans le mélangeur.",
+		},
+	},
+	"skydive-arena-challenge": {
+		Title: locale8{
+			zh: "Skydive-Arena 桌面评测闯关",
+			tw: "Skydive-Arena 桌面評測闖關",
+			en: "Skydive-Arena Challenge",
+			ja: "Skydive-Arena デスクトップ評価チャレンジ",
+			de: "Skydive-Arena: Desktop-Benchmark-Challenge",
+			ko: "Skydive-Arena 데스크톱 평가 챌린지",
+			es: "Skydive-Arena: desafío de evaluación",
+			fr: "Skydive-Arena : défi d'évaluation bureau",
+		},
+		Description: locale8{
+			zh: "在浏览器中打开 Hugging Face 上的 Skydive-Arena 实时评测场，分步复制标准任务提示词并呼出悬浮灵动岛体验真机闯关与千分制评分。",
+			tw: "在瀏覽器中開啟 Hugging Face 上的 Skydive-Arena 即時評測場，分步複製標準任務提示詞並呼出懸浮靈動島體驗真機闖關與千分制評分。",
+			en: "Guides you step-by-step through the live Skydive-Arena evaluation space on Hugging Face to pick a Core 5 task, copy the model prompt, summon the floating island, and inspect the 1000-point score.",
+			ja: "ブラウザで Hugging Face 上の Skydive-Arena 評価スペースを開き、標準プロンプトをコピーしてフローティングアイランドから実機チャレンジと 1000 点評価を体験します。",
+			de: "Führt Schritt für Schritt durch die Live-Umgebung Skydive-Arena auf Hugging Face: Core-5-Aufgabe wählen, Prompt kopieren, schwebende Insel öffnen und die 1000-Punkte-Wertung prüfen.",
+			ko: "브라우저에서 Hugging Face의 Skydive-Arena 실시간 평가 공간을 열고 표준 프롬프트를 복사해 플로팅 아일랜드로 실행한 뒤 1000점 채점 결과를 확인하도록 안내합니다.",
+			es: "Te guía paso a paso por el entorno Skydive-Arena en Hugging Face para elegir una tarea Core 5, copiar el prompt estándar, invocar la isla flotante y revisar la puntuación sobre 1000 puntos.",
+			fr: "Vous guide étape par étape dans l'espace Skydive-Arena sur Hugging Face pour choisir une tâche Core 5, copier le prompt standard, ouvrir l'îlot flottant et consulter le score sur 1000 points.",
 		},
 	},
 	"system-files-batch-rename": {

@@ -17,7 +17,7 @@ Dive Makeup 避免在磁盘留存长期有效的静态认证票据，而是在�
 
 ## 1. 一键打印 MCP 配置 JSON
 
-执行 `--print-mcp-config`，自动生成带本机精确 `dive-launcher` 路径的配置片段。`v0.7.10` 新增 **`--mcp-host`** 参数，可一键生成 **Google Antigravity（`agy`）**、**Claude**、**Cursor**、**Codex** 或 **OpenCode** 专属宿主配置：
+执行 `--print-mcp-config`，自动生成带本机精确 `dive-launcher` 路径的配置片段。配合 **`--mcp-host`** 参数，可一键生成 **Google Antigravity（`agy`）**、**Claude**、**Cursor**、**Codex** 或 **OpenCode** 专属宿主配置：
 
 ```bash
 ./bin/dive-launcher --print-mcp-config
@@ -118,7 +118,8 @@ Dive Makeup 避免在磁盘留存长期有效的静态认证票据，而是在�
 
 1. 调用 `divemakeup_status` 检查 Broker 健康度、接管监听就绪状态以及当前 `session_id` 和单调 `epoch`。
 2. 调用 `divemakeup_acquire_lease` 获取会话唯一桌面写租约。
-3. 调用 `divemakeup_observe`（`v0.7.10`）由 `SafetyBroker` 权威签发单次 **30 秒**有效 `observation_id`（或在 `divemakeup_propose_action` 中传入内联 `observe: true`）。
+3. 调用 `divemakeup_observe` 由 `SafetyBroker` 权威签发单次 **30 秒**有效 `observation_id`（或在 `divemakeup_propose_action` 中传入内联 `observe: true`）。
 4. 使用唯一幂等 `action_id`、最新 `observation_id` 与预期 `target_window_id` 调用 `divemakeup_propose_action`。
-5. 通过 `divemakeup_task_create` 和 `divemakeup_vfs_patch` 记录多步持久任务与任务笔记。
-6. 完成后调用 `divemakeup_release_lease` 显式释放租约（断连亦自动释放）。
+5. 若返回 `approval_required: true`，使用同一 `action_id` 轮询 `divemakeup_action_result`，直至 `state` 进入 `finished` 以获取最终 `outcome` 与脱敏 `reason`。
+6. 通过 `divemakeup_task_create` 和 `divemakeup_vfs_patch` 记录多步持久任务与任务笔记。
+7. 完成后调用 `divemakeup_release_lease` 显式释放租约（断连亦自动释放）。

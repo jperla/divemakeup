@@ -11,14 +11,14 @@ Dive Makeup publishes reproducible desktop packages on [GitHub Releases](https:/
 | Platform | Architectures | Release Packages | Support Tier |
 | :--- | :--- | :--- | :--- |
 | **macOS 14+** | `arm64`, `amd64` | `.dmg`, `.app.tar.gz`, Mac App Store | **Full Native** — Direct build notarized (includes CLI Bridges); Store build runs sandboxed M1 Read-Only |
-| **Windows 10/11** | `amd64`, `arm64` | `.msix`, `-portable.zip`, Microsoft Store | **Full Native** — DXGI + pre-probe WDA exclusion + true transparent floating compositing + Per-Monitor DPI V2 (`v0.7.2+`) |
-| **Linux** | `amd64`, `arm64` | `.deb`, `.rpm`, `.pkg.tar.zst`, `.tar.gz`, AUR `divemakeup-bin` / `divemakeup` | **M1 Read-Only + Native Wayland/X11 M1.5 Preview (`v0.7.8+`)** — Wayland Portal ScreenCast / PipeWire + `zwlr_virtual_pointer_v1` / `zwp_virtual_keyboard_v1` / `RemoteDesktop` Portal, X11 `XTEST`, `evdev` physical takeover guard, GTK4/Vulkan UI, Replay, SQLite/VFS, MCP 2.0 |
+| **Windows 10/11** | `amd64`, `arm64` | `.msix`, `-portable.zip`, Microsoft Store | **Full Native** — DXGI + pre-probe WDA exclusion + true transparent floating compositing + Per-Monitor DPI V2 |
+| **Linux** | `amd64`, `arm64` | `.deb`, `.rpm`, `.pkg.tar.zst`, `.tar.gz`, AUR `divemakeup-bin` / `divemakeup` | **Native Wayland & X11** — Wayland `ScreenCast` Portal + PipeWire, `zxdg_output_manager_v1` fractional scaling, pure-Go `zwlr_virtual_pointer_v1` / `zwp_virtual_keyboard_v1` / `RemoteDesktop` Portal, X11 `XTEST`, `evdev` takeover guard, GTK4/Vulkan UI, Replay, SQLite/VFS, MCP 2.0 |
 
 ## Installing Prebuilt Packages
 
 <Tabs items={['macOS 14+', 'Windows 10/11', 'Linux (Wayland & X11)']}>
   <Tab value="macOS 14+">
-    1. Download the `DiveMakeup-0.7.12-darwin-arm64.dmg` (Apple Silicon) or `DiveMakeup-0.7.12-darwin-amd64.dmg` (Intel) installer from [GitHub Releases](https://github.com/web-casa/divemakeup/releases/tag/v0.7.12).
+    1. Download the `DiveMakeup-0.10.0-darwin-arm64.dmg` (Apple Silicon) or `DiveMakeup-0.10.0-darwin-amd64.dmg` (Intel) installer from [GitHub Releases](https://github.com/web-casa/divemakeup/releases/latest).
     2. Drag `DiveMakeup.app` into `/Applications`.
     3. Launch `DiveMakeup.app`. Direct builds default to **AI Auto-Operate** (`controlled_exec` + `ApprovalTierRelaxedSafe`) behind non-bypassable `SafetyBroker` hard floors (with one-click switching back to Read-Only), while **Mac App Store** builds stay strictly **M1 Read-Only Tutor**.
 
@@ -57,7 +57,7 @@ Dive Makeup publishes reproducible desktop packages on [GitHub Releases](https:/
     yay -S divemakeup-bin
     ```
 
-    `v0.7.8` *(merges `v0.7.7`)* adds native pure-Go **Wayland (`zwlr_virtual_pointer_v1` + `zwp_virtual_keyboard_v1` + `RemoteDesktop` Portal) & X11 `XTEST` M1.5 preview execution** plus **`evdev` physical takeover guard**, building on `v0.7.3`'s native Wayland Portal ScreenCast + PipeWire & X11 capture, `v0.7.4`'s AI Action Cursor & 270° ring, `v0.7.5`'s end-to-end LiveBar Controlled Execution, and `v0.7.6`'s AI Auto-Operate defaults. Both **Thin** (on-demand local models) and **Bundled** (`llama-server` + preloaded GGUF) packaging modes are supported.
+    Supports native **Wayland** (`ScreenCast` Portal + PipeWire, `zxdg_output_manager_v1` fractional scaling, pure-Go `zwlr_virtual_pointer_v1` / `zwp_virtual_keyboard_v1` / `RemoteDesktop` Portal) and **X11** (`XTEST` + `evdev` physical takeover guard). Both **Thin** (on-demand local models) and **Bundled** (`llama-server` + preloaded GGUF) packaging modes are supported.
   </Tab>
 </Tabs>
 
@@ -72,7 +72,7 @@ cd divemakeup
 # Build all 7 sibling binaries into bin/
 go build -o bin/ ./cmd/...
 
-# Launch in English or Chinese (M1 Read-Only by default)
+# Direct build defaults to AI Auto mode (switch to Read-Only or --sandbox any time)
 ./bin/dive-launcher --lang en
 ```
 

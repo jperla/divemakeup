@@ -12,6 +12,7 @@ icon: terminal
 | :--- | :--- | :--- | :--- |
 | `--lang` | `string` | `""` | Override UI language (`en`, `zh`, `zh-TW`, `ja`, `de`, `ko`, `es`, `fr`). Empty follows `config.json`. |
 | `--config` | `string` | `""` | Custom path to secret-free `config.json`. |
+| `--data-dir` | `string` | `""` | Optional per-instance state directory override (defaults to `DIVE_DATA_DIR` env var or OS user config dir). |
 | `--provider` | `string` | `""` | Override provider for this launch (`mock`, `qwen`, `gemini`, `openai`, `doubao`, or `custom`). |
 | `--sandbox` | `string` | `""` | Launch directly into an offline sandbox (`flyer_annotate`, `guide_finder`, or `mock_form`). |
 | `--doctor` | `bool` | `false` | Strictly read-only offline diagnostics (zero network, zero secrets printed; supports `--json`). |
@@ -31,7 +32,7 @@ icon: terminal
 ## Common CLI Workflows
 
 ```bash
-# Default read-only Tutor UI in English
+# Direct build defaults to AI Auto mode in English (switch to Read-Only any time)
 ./bin/dive-launcher --lang en
 
 # Offline diagnostics, micro-benchmarks, deterministic eval, and Voice UX turn replay
@@ -66,7 +67,7 @@ make build-all
 make icons
 
 # Build reproducible local release packages
-VERSION=0.7.12 ARCH=arm64 ./scripts/package_macos.sh
-VERSION=0.7.12 ARCH=amd64 ./scripts/package_windows.sh
-VERSION=0.7.12 ARCH=amd64 ./scripts/package_linux.sh
+VERSION=0.10.0 ARCH=arm64 ./scripts/package_macos.sh
+VERSION=0.10.0 ARCH=amd64 ./scripts/package_windows.sh
+VERSION=0.10.0 ARCH=amd64 ./scripts/package_linux.sh
 ```

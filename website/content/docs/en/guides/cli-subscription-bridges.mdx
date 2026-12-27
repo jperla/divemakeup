@@ -4,13 +4,13 @@ description: Direct-build read-only verified bridges for existing Codex, Claude 
 icon: terminal
 ---
 
-If you already pay for a local coding CLI subscription, **Dive Makeup `v0.7.12`** lets **Direct builds** reuse that local CLI through a strictly read-only, verified bridge—without pasting another API key or adding a cloud relay.
+If you already pay for a local coding CLI subscription, **Dive Makeup** lets **Direct builds** reuse that local CLI through a strictly read-only, verified bridge—without pasting another API key or adding a cloud relay.
 
 <Callout type="warn" title="Direct Builds Only (Hidden in Store Builds)">
   CLI Subscription Bridges are available **exclusively in Direct builds** (GitHub `.dmg`, `.msix`, `-portable.zip`, `.deb`, `.rpm`, `.pkg.tar.zst`, `.tar.gz`, AUR `divemakeup-bin` / `divemakeup`). Mac App Store and Microsoft Store sandboxed builds intentionally hide and disable this feature.
 </Callout>
 
-![Dive Makeup v0.7.12 CLI Subscription Bridge Panel](/screenshots/en/control-center-cli-bridge.png)
+![Dive Makeup CLI Subscription Bridge Panel](/screenshots/en/control-center-cli-bridge.png)
 
 ## Supported CLI Bridges
 
@@ -32,7 +32,7 @@ Every CLI Subscription Bridge enforces strict fail-closed invariants:
 
 ## Configuration & Custom Model Override
 
-Open **Control Center → CLI Subscription Bridge** (or choose **Connect Existing Subscription CLI** during the 4-step [2+2 Model Setup onboarding](/docs/getting-started/quick-start)):
+Open **Control Center → AI & Voice → Subscription CLI Bridges** (or choose **Subscription CLI Bridge** during the [3-step onboarding](/docs/getting-started/quick-start)):
 
 - Run the read-only probe for your installed CLI.
 - Pick from the bridge's curated **per-bridge model presets**, or enter an exact **custom model ID** override when your subscription tier exposes a newer or private model.

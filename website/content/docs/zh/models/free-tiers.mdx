@@ -7,7 +7,7 @@ icon: cpu
 使用 Dive Makeup 只需要配置 **1 个「必填」主模型** 即可开始；其余所有角色（L1 快速决策、L3 复杂规划、L2 视觉定位、独立语音 STT/TTS）均为 **可选增强体验**。你可以直接借助下方的免费云端 API 额度，或者开启内置本地推理引擎，**零成本**体验完整功能。
 
 <Callout type="info" title="软件内一键套用">
-  打开 **控制中心 → 模型与密钥**，点击顶部场景配方中的 **零成本免费云**，或在左侧导航选择 **内置本地引擎** 即可 0 费用离线运行。
+  打开 **控制中心 → AI 与语音**，点击顶部场景配方中的 **零成本免费云**，或切换至 **内置本地引擎** 即可 0 费用离线运行。
 </Callout>
 
 ## 经核验的免费云端 API 清单（2026 年底更新）
@@ -38,7 +38,7 @@ Dive Makeup 已内置受控本地推理引擎：由 `dive-launcher` 托管 MIT �
 
 | 安装包类型 | 安装包体积 | 本地模型获取方式 | 适用人群 |
 | :--- | :--- | :--- | :--- |
-| **Thin 轻量版**（默认推荐） | ~30 MB | 安装包轻巧，打开 **模型与密钥 → 内置本地引擎** 后按需一键下载精选视觉模型（支持开启 `hf-mirror.com` 国内镜像加速）。 | 大多数云端 / 混合模式用户 |
+| **Thin 轻量版**（默认推荐） | ~30 MB | 安装包轻巧，打开 **控制中心 → AI 与语音 → 内置本地引擎** 后按需一键下载精选视觉模型（支持开启 `hf-mirror.com` 国内镜像加速）。 | 大多数云端 / 混合模式用户 |
 | **Bundled 预置模型版**（`-bundled`） | ~3.0 GB | 安装包内已直接预置 `llama-server` 与 `Qwen3-VL 4B (Q4_K_M + mmproj)` 视觉模型，装完即用，全程无需再下载模型文件。 | 纯离线隐私工作站、内网环境、开箱即用本地看屏 |
 
 ### 推荐本地视觉模型规格
@@ -58,10 +58,10 @@ Dive Makeup 已内置受控本地推理引擎：由 `dive-launcher` 托管 MIT �
 2. **零成本纯本地隐私方案**：
    - **主模型（必填）**：在 **内置本地引擎** 中启用 `Qwen3-VL 4B`（或一键接入本机 Ollama / LM Studio）
    - **L1 快速决策（可选增强）**：保持本地规则（`L0 <1ms`）或指向本地 `qwen3-vl:4b`
-   - **独立语音转文字（可选增强）**：如需语音提问，可搭配 Groq 免费 `whisper-large-v3-turbo`（内置 Go 预设）或本地 Whisper 服务
+   - **独立语音转文字（可选增强）**：如需语音提问，可启用本地离线 **`SenseVoice-Small int8`**（约 166 MB，基于 `sherpa-onnx`，仅官网 Direct 构建）、本地 Whisper 服务，或搭配 Groq 免费 `whisper-large-v3-turbo`（内置 Go 预设）
 
 ## 密钥存在哪里？会丢失吗？
 
-打开 **控制中心 → 模型与密钥 → 服务商密钥库**（左侧导航最下方）。在统一 **12 平台 OS 钥匙串密钥库**（含 OpenCode Go、MOSS、BigModel 智谱 `glm-5.4` · `glm-5.3-flash` · `glm-5v-turbo`、ModelScope、Vercel AI Gateway、Lemonade、oMLX 及主流云服务商）中每个服务商只需保存 **1 次** API 密钥，即可在主模型、L1 决策、L3 规划、L2 定位与语音角色间自动复用，切换模型绝不误删已存密钥。
+打开 **控制中心 → AI 与语音**。在统一 **12 平台 OS 钥匙串密钥库**（含 OpenCode Go、MOSS、BigModel 智谱 `glm-5.4` · `glm-5.3-flash` · `glm-5v-turbo`、ModelScope、Vercel AI Gateway、Lemonade、oMLX 及主流云服务商）中每个服务商只需保存 **1 次** API 密钥，即可在主模型、L1 决策、L3 规划、L2 定位与语音角色间自动复用，切换模型绝不误删已存密钥。
 
 如果你已拥有 Codex、Claude Code、OpenCode、Pi、AGY、Kimi 或可选 Qwen Code 等本地订阅 CLI，官网 Direct 构建用户也可参阅 [CLI 订阅桥接指南](/zh/docs/guides/cli-subscription-bridges) 直接只读复用。

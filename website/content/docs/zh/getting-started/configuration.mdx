@@ -4,7 +4,7 @@ description: 零密钥落盘的 config.json Schema v1 字段说明、12 平台�
 icon: settings
 ---
 
-Dive Makeup 严格分离非敏感应用配置（`config.json`）与云端 API 密钥。配置文件采用 `0600` 权限原子写入，并自带损坏恢复与完整字段校验。
+Dive Makeup 严格分离非敏感应用配置（`config.json`，在 **控制中心 → AI 与语音**、**安全与权限** 及 **通用** 中管理）与云端 API 密钥。配置文件采用 `0600` 权限原子写入，并自带损坏恢复与完整字段校验。
 
 ## 严格的密钥卫生准则
 
@@ -21,7 +21,7 @@ com.webcasa.divemakeup
 - **macOS**：存储于 **macOS Keychain（钥匙串）**。
 - **Windows**：存储于 **Windows Credential Manager（凭据管理器）**（遵循跨平台 2,560 字节单密钥长度上限）。
 - **Linux**：存储于 **Secret Service**（GNOME Keyring / KWallet）。
-- **12 平台统一密钥库**：覆盖 **OpenCode Go**、**MOSS**、**BigModel（智谱）**、**ModelScope（魔搭）**、**Vercel AI Gateway** 及主流云端服务商，一次保存跨角色安全复用；同时另行支持用于本地 **AMD Lemonade** 与 **Apple oMLX** 的可选隔离回环 Token。
+- **12 平台统一密钥库**：在 **控制中心 → AI 与语音** 中统一管理密钥，覆盖 **OpenCode Go**、**MOSS**、**BigModel（智谱）**、**ModelScope（魔搭）**、**Vercel AI Gateway** 及主流云端服务商，一次保存跨角色安全复用；同时另行支持用于本地 **AMD Lemonade** 与 **Apple oMLX** 的可选隔离回环 Token。
 - **内存与日志隔离**：运行时适配器仅获得只读 `SecretReader` 接口；所有日志、错误堆栈、脱敏诊断报告与 `--doctor` 输出均执行密钥脱敏及无正则全串主目录路径脱敏（`RedactUserHomePath`）。
 
 ![Dive Makeup 12 平台系统钥匙串统一密钥库](/screenshots/zh/control-center-grounding.png)
@@ -84,13 +84,15 @@ com.webcasa.divemakeup
 | `doubao_model` | 字符串（≤ 128 字符） | 默认 `"1.3.0.0"`（`Doubao-Seed-Realtime-1.0` JSON V3；使用独立 `SecretKeyDoubaoAPIKey`）。 |
 | `custom_protocol` | `"openai"`、`"openai_responses"`、`"anthropic"` | `"openai_responses"` 调用 `/v1/responses` 且每次请求强制携带 `"store": false`。 |
 
-### `planner` 与 `local_llm`（`v0.7.2+` 新增字段）
+### `planner` 与 `local_llm`
 | 字段 | 允许取值 | 说明 |
 | :--- | :--- | :--- |
 | `Planner.CLIBridge` | 已通过只读验证的 Tier-1 / Tier-2 桥接 ID | 仅官网 Direct 构建可用（商店版自动隐藏/禁用）。**绝不**持久化未验证桥接。详见 [CLI 订阅桥接指南](/zh/docs/guides/cli-subscription-bridges)。 |
 | `Planner.CLIBridgeModel` | 字符串 | 可选自定义模型 ID 覆盖项，用于适配不同订阅档位下的模型名称。 |
 | `LocalLLM.OllamaBaseURL` | 本机回环 `http://127.0.0.1:<port>` | 当 Ollama 运行在非默认端口时覆盖默认地址（`http://127.0.0.1:11434`）。 |
 | `LocalLLM.LMStudioBaseURL` | 本机回环 `http://127.0.0.1:<port>` | 当 LM Studio 运行在非默认端口时覆盖默认地址（`http://127.0.0.1:1234`）。 |
+| `LocalLLM.LemonadeBaseURL` | 本机回环 `http://127.0.0.1:<port>` | 当 AMD Lemonade 运行在非默认端口时覆盖默认地址（`http://127.0.0.1:13305`）。 |
+| `LocalLLM.OMLXBaseURL` | 本机回环 `http://127.0.0.1:<port>` | 当 Apple Silicon oMLX 运行在非默认端口时覆盖默认地址（`http://127.0.0.1:8000`）。 |
 
 ### `share`（显示器共享策略）
 - **`default_share_mode`**：零值 `ShareDisabled`（`0`）默认安全关闭；启动默认策略为 `SharePinnedDisplay`（`1`，锁定会话开始时的当前活动显示器），另支持 `ShareFollowActive`（`2`）与 `ShareExplicitDisplays`（`3`）。M1 明确拒绝 `ShareSingleWindow`，绝不静默降级为全屏上传。

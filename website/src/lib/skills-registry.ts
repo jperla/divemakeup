@@ -60,6 +60,7 @@ const SKILL_CATEGORY_MAP: Record<string, SkillCategory> = {
   'github-desktop-resolve-merge-conflict': 'dev-ops',
   'proxmox-ve-vm-snapshot': 'dev-ops',
   'cloudflare-dashboard-dns-ssl-check': 'dev-ops',
+  'skydive-arena-challenge': 'dev-ops',
   'wordpress-permalink-ssl-check': 'dev-ops',
   'excel-pivot-table-summary': 'productivity',
   'system-files-batch-rename': 'productivity',
@@ -78,6 +79,7 @@ const SKILL_SOURCE_MAP: Record<string, SkillSourceKind> = {
   'figma-auto-layout-export': 'catalog',
   'github-desktop-resolve-merge-conflict': 'catalog',
   'obs-studio-mic-noise-suppression': 'catalog',
+  'skydive-arena-challenge': 'catalog',
   'system-files-batch-rename': 'catalog',
 };
 

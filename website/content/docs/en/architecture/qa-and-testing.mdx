@@ -18,10 +18,10 @@ make gates
 
 This verifies:
 - **Gate 1 (Zero-MyGo Core)**: Ensures pure-Go core packages and headless binaries never import `github.com/egoist/mygo`.
-- **Gate 2 (ADR-0002 / 0004 Allowlists)**: Verifies `cmd/dive` across all 4 targets (`darwin/arm64`, `darwin/amd64`, `windows/amd64`, `windows/arm64`) never transitively imports broker, executor, takeover, store, or SQLite packages.
+- **Gate 2 (ADR-0002 / 0004 Allowlists)**: Verifies `cmd/dive` across all **6 targets** (`darwin/arm64`, `darwin/amd64`, `windows/amd64`, `windows/arm64`, `linux/amd64`, `linux/arm64`) never transitively imports broker, executor, takeover, store, or SQLite packages.
 - **AST Gates 2b–2e & `uiclient-readonly`**: Static Go AST inspection (`scripts/check_readonly_ast.go`) auditing FFI imports, pure-core purity, narrow read-only `uiclient` message types, and zero-broker guarantees in `dive-launcher`, `dive-runtime`, and `dive-mcp`.
 - **Gate 3 (`cmd/dive-approval`)**: Confirms isolated approval binary links zero DSL, UI, `uiclient`, launcher, broker, executor, or store code.
-- **Dual-Track Test Suite**: Full `CGO_ENABLED=0` cross-compilation of all 7 binaries × 4 targets, unit tests, `CGO_ENABLED=1 go test -race ./...`, and `go vet ./...`.
+- **Dual-Track Test Suite**: Full `CGO_ENABLED=0` cross-compilation of all 7 binaries × **6 targets**, unit tests, `CGO_ENABLED=1 go test -race ./...`, and `go vet ./...`.
 
 ## 2. Go Native Fuzzing & Micro-Benchmarks
 
@@ -56,3 +56,11 @@ Shipped packages are verified on real Windows 11 and macOS 14+ desktops:
 <Callout type="info" title="Release Protection Guard">
   Black-box vision testing runs strictly against an ephemeral `-tags qa_visible_for_blackbox` binary kept in a temporary directory. Both `scripts/check_gates.sh` and all packaging scripts fail closed if `qa_visible_for_blackbox` ever enters a release build.
 </Callout>
+
+## 5. `Skydive-Arena` Real-OS Black-Box Evaluation (`tools/dive-eval`)
+
+Alongside unit tests and E2E scripts, Dive Makeup ships a standalone Zero-MyGo evaluation CLI under **`tools/dive-eval`** (`capabilities`, `serve`, `aggregate`, `compare`, `run-task`, `self-check`) that keeps the 7-binary release contract untouched while benchmarking real black-box desktop execution against upstream `Skydive-Arena` with **zero DOM, JS, or CDP injection**.
+
+- **Same Multi-Process Boundary**: Observes via native OS screen capture (`DXGI` on Windows, `X11` on Linux) and acts through `SafetyBroker` + HMAC-SHA256 IPC—never browser scripting.
+- **Zero-Secret Hygiene**: All exported reports pass `arena.RedactSecrets` with no third-party Arena assets vendored into the repository.
+- **Full Scoreboard & Reproduction**: See the [Skydive-Arena Real-OS Benchmark](/docs/benchmarks/skydive-arena) guide for the 13-task honest capability matrix, Core 5 multi-model results (`GLM-5.4` `443.00` mean, `DeepSeek-V4.1-Flash` `416.60` peak, `MiniMax-M4` `319.20`), and step-by-step reproduction commands.

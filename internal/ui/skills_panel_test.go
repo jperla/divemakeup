@@ -528,7 +528,7 @@ func TestSkillsPanel_DiscoverViewAndRemoteCallbacks(t *testing.T) {
 }
 
 // TestSkillsCatalogI18n_AllOfficialSkillsAndZHSearch verifies:
-//  1. All 6 starter + 7 catalog official SKILL.md slugs are registered with non-empty 8-language Title/Description.
+//  1. All 6 starter + 8 catalog official SKILL.md slugs are registered with non-empty 8-language Title/Description.
 //  2. Non-Han locales (en, de, ko, es, fr) leak zero Han characters.
 //  3. Chinese Skills UI displays localized Chinese titles/descriptions (no raw English long sentences)
 //     and supports searching by Chinese title, English title, and slug.
@@ -555,8 +555,8 @@ func TestSkillsCatalogI18n_AllOfficialSkillsAndZHSearch(t *testing.T) {
 			}
 		}
 	}
-	if len(diskSlugs) != 13 {
-		t.Fatalf("expected 13 official skills (6 starter + 7 catalog), found %d: %v", len(diskSlugs), diskSlugs)
+	if len(diskSlugs) != 14 {
+		t.Fatalf("expected 14 official skills (6 starter + 8 catalog), found %d: %v", len(diskSlugs), diskSlugs)
 	}
 	for _, slug := range diskSlugs {
 		entry, ok := officialSkillsCatalogI18n[slug]

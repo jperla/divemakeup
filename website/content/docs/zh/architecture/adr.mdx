@@ -8,14 +8,14 @@ Dive Makeup 将所有承重级架构边界均以版本化 ADR 的形式记录于
 
 ## ADR-0001：架构基线（v2.4）
 - **状态**：已接受（`github.com/web-casa/divemakeup`，Apache-2.0）
-- **语言与界面**：Go 1.27.5 + MyGo `v1.0.0-beta.13` 100% 原生 GPU 界面（零 WebView），默认采用 `CGO_ENABLED=0` 发布构建并搭配 `CGO_ENABLED=1 go test -race` 双轨 CI。
+- **语言与界面**：Go 1.27.5 + **MyGo `v1.0.0-beta.14`** 100% 原生 GPU 界面（零 WebView），默认采用 `CGO_ENABLED=0` 发布构建并搭配 `CGO_ENABLED=1 go test -race` 双轨 CI。
 - **分阶段进程隔离**：`M1` 阶段单一只读桌面二进制 `cmd/dive` 物理排除写操作包；`M1.5+` 阶段拆分为 `dive`、`dive-approval`、`dive-broker`、`dive-supervisor`、`dive-runtime` 与 `dive-mcp`。
 - **一致性控制面**：单调原子 `Epoch`、仅追踪应用自身按住按键的 `InputLedger`、多瓦片浮点 `CompositionLayout` 坐标变换，以及 `Unknown` 不可逆结果严禁自动重试的六态 `Outcome`。
 
 ## ADR-0002：M1 只读隔离边界与最小权限策略
 - **状态**：已接受（由 ADR-0004 扩展）
 - **三层安全保证**：
-  1. 跨 4 大目标架构的包级依赖白名单（仅 `internal/ui` 与 `internal/adapters/mygo` 允许导入 `github.com/egoist/mygo`）。
+  1. 跨 **6 大目标架构**（`darwin/arm64`、`darwin/amd64`、`windows/amd64`、`windows/arm64`、`linux/amd64`、`linux/arm64`）的包级依赖白名单（仅 `internal/ui` 与 `internal/adapters/mygo` 允许导入 `github.com/egoist/mygo`）。
   2. `platform/observe` 与 `privacy` 接受 AST 正向 FFI 白名单审计（`Gate 2b`）；纯 Go 核心包接受 `pure-core` 审计（`Gate 2c`），禁止导入 `os/exec`、`unsafe`、`syscall`、`purego` 与 `golang.org/x/sys`。
   3. 应用层确保模型与 `TutorEngine` 零写入句柄。
 - **最小权限原则**：macOS M1 仅申请“屏幕录制”与可选“麦克风”；Windows M1 运行于标准中完整性用户态；辅助功能、输入监控与 Apple Events 严格延后至 M1.5。

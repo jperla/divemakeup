@@ -1,0 +1,85 @@
+---
+title: 版本更新日志
+description: Dive Makeup 重要里程碑变更汇总，覆盖 v0.5.0 架构与本地引擎至 v0.10.0 深浅水境重塑与 Skydive-Arena 真机评测。
+icon: git
+---
+
+全部正式发布包与 `SHA256SUMS.txt` 校验文件仅通过 [GitHub Releases](https://github.com/web-casa/divemakeup/releases) 发布。
+
+## 文档与技能目录更新（`2026-12-28`，`v0.10.0` 之后）
+
+- **第 14 个官方签名桌面技能（`skydive-arena-challenge`）**：新增 Ed25519 离签、纯只读引导的 [Skydive-Arena 实时挑战技能](/zh/skills/skydive-arena-challenge)，配合在线竞技场零克隆开跑。
+- **新增官方文档页面**：上线完整的 [Skydive-Arena 真机黑盒评测](/zh/docs/benchmarks/skydive-arena) 报告与本版本更新日志页面。
+
+---
+
+## `v0.10.0`（`2026-12-27`）
+
+重大版本发布，汇聚 **深浅水境（Deep/Shallow Water）** 视觉重塑与 **小潜（Xiaoqian）** 吉祥物（`#38`）、在真实 **Windows 11 `Skydive-Arena`** 上端到端验证的 **Append-Only KV-Cache + System-1/2 同前缀 Reflector** 引擎、更快语音响应与四拍零焦虑反馈、长程 Computer Use 可靠性、`SECURITY.md` 漏洞披露政策，以及 `#28` 与 `#32`–`#37` 社区修复。*（完整包含未单独打 tag 的 `v0.9.2` 与 `v0.9.3` 研发提交。）*
+
+- **深浅水境 UI 与小潜吉祥物（`#38`）**：全新浅水/深水双主题、`0fps` 静息节能吉祥物与统一应用/托盘图标、分层海底新手引导（1 个推荐 AI 选择）、矢量离线练习画布，以及 4 卡片单滚动条快捷设置抽屉（内联语言切换、响应风格、DeepSeek · Flash 预设、保留 `custom.api_key` 钥匙串槽位）。
+- **KV-Cache 前缀流、Reflector 与 `Skydive-Arena` 评测**：`MaxInPrefixImages=2` + `64 帧 / 32 MiB` 滚动配额、同前缀低思考 Reflector、`obsgrid:v2` 防重复点击、`wait` 2×2 动态联系表、`wait_until_ms` / `hold` / `waypoints`，Windows 11 Core 5 均分 **`GLM-5.4` `443.00`**、**`DeepSeek-V4.1-Flash` `416.60`** 峰值（双轮均值 `342.10`）、**`MiniMax-M4` `319.20`**。详见 [Skydive-Arena 真机黑盒评测](/zh/docs/benchmarks/skydive-arena)。
+- **更快语音响应与四拍微反馈**：PTT 绕过 `680ms` 合并等待、抓屏与 STT 并发、`120ms` 门控 `SpeculativeSTT`、`~60ms` `EarconAck` 轻提示音、30fps 执行光带扫描、实时听词回显及可选播报开关。
+- **长程任务与安全加固**：Set-of-Marks（48 个可见 AX 控件）、脱敏里程碑摘要、`15 → 25` 动态步数、fail-closed `0600` 断点续跑（**继续 +15 步**）、`inspect_roi` Q90 局部放大、受控范围本地数据清理、快捷键先测后存、OpenAI `gpt-5*`/`gpt-6*`/`o1`/`o3`/`o4*` 兼容与 SignPath `test-signing` CI 预接入。
+- **社区与跨平台修复（`#28`、`#32`–`#37`）**：Linux Wayland Portal `SelectSources` / `restore_token` 与非阻塞按键释放（`#28`）；Windows 同 IL `LLMHF_INJECTED` 自接管修复、DXGI 超时帧缓存、键名归一化与 `-classic-ui-lang` 透传（`#32`）；QuickInput `Enter` 提交（`#33`）；MCP 作用域 `WindowLock` `#0F172A` 遮罩（`#34`）；`NotifyNewTurnStarted()` 顺序修正（`#35`）；macOS 后台敏感 `SCWindow` 排除（`#36`）；OpenCode Go `HasPrimaryAPIKey` 状态判定（`#37`）。
+
+[前往 GitHub Releases 查看 →](https://github.com/web-casa/divemakeup/releases/tag/v0.10.0)
+
+---
+
+## `v0.9.3`*（已并入 `v0.10.0` 的研发里程碑）*
+
+`v0.9.3` 未在 GitHub Releases 单独打 tag，其核心提交（`f189e9c`–`fc6d05d`）引入了 **Append-Only KV-Cache**、**System-1/2 同前缀 Reflector**、`wait` 2×2 动态联系表、Windows 11 `31 位` `SourceTag` 截断修复、主流 VLM `[0..1000]` 双轨坐标归一化与 `tools/dive-eval` 评测 CLI —— 现已完整随 **`v0.10.0`** 发布。
+
+---
+
+## `v0.9.0` – `v0.9.2`（`2026-12-24`）
+
+*（`v0.9.2` 未单独打 tag，相关改动直接合入 `v0.10.0`。）*
+
+- **`v0.9.1` — 跨平台抓屏、Wayland Portal、局域网 HTTP 与个人指令**：Windows 10 老核显 DXGI 全黑帧自动回退 GDI `BitBlt`（`#30`）；Linux KDE Wayland Portal 首调 `PrepareCapture` 与 `restore_token` 持久化（`#23`）；受控 `wayland-desktop` MCP 调度（`#28`）；默认关闭的 RFC1918 局域网明文 HTTP 开关（`#29`）；防软链/TOCTOU 的 `instructions.md` 个人指令编辑器（2,000 字上限 + 密钥脱敏）；有界 `+2` 动态步数扩展；以及 `stderr` 关闭 / `SIGPIPE` 弹性处理。
+- **`v0.9.0` — 北欧雕塑陶瓷重设计**：浅/深哑光陶瓷 + 克莱因钴蓝配色（于 `v0.10.0` 演进为深浅水境）、三态悬浮灵动岛、统一 `460px` 任务面板（支持重放与 LIFO 撤销）、3 标签控制中心、3 步横向引导与 12 张原创 8 语插画。
+
+[前往 GitHub Releases 查看 `v0.9.0`–`v0.9.1` →](https://github.com/web-casa/divemakeup/releases)
+
+---
+
+## `v0.8.0`（`2026-12-23`）
+
+- **Skylight VoiceSea 灵动岛**：深水玻璃胶囊与 3 层实时 RMS 贝塞尔声波、实时 `heardTail` 听词回显，以及受代际保护的 `AwaitingReply` 思考桥接态。
+- **原生 MOSS 平台集成（`api.mosi.cn`）**：单 Key 启用 `nex-n2.6`、`moss-transcribe-diarize-pro` STT 与 `moss-tts-2.0-flash-preview` TTS（纯 Go `48kHz → 24kHz` PCM16 重采样与 5 个公共音色）。
+- **云端 `/v1/models` 实时模型发现**：支持 OpenAI 兼容、Anthropic 与本地 Ollama，附带 8 语能力微标签与粘贴 Key 前缀自动切平台。
+
+[前往 GitHub Releases 查看 →](https://github.com/web-casa/divemakeup/releases/tag/v0.8.0)
+
+---
+
+## `v0.7.8` – `v0.7.15`（`2026-12-21` – `2026-12-23`）
+
+- **`v0.7.15`**：零 LLM 网页应用直开路由（`Gmail`、`YouTube`、`GitHub`、`Notion`、`Figma`）与 `[open_app_not_found]` Planner 接管、7 类零 PII 隐私暂停原因、四合一 `检查我的电脑`（`测试识图`、`复制摘要`、`演练审批`）、麦克风选择与 6 秒自检、`SegmentCoalescer`、8 语 LIFO `"撤销上一步"`、悬停 + `"点它"` 与 Windows 11 `SM_SWAPBUTTON` / `EcoQoS` / MPO 加固。
+- **`v0.7.14`**：Linux Wayland 分数缩放（`1.25×`–`1.75×`）纯 Go `zxdg_output_manager_v1` 与 `"整个工作区"` 联合流授权（`#23`）。
+- **`v0.7.13`**：Direct 构建首次默认预选 `AI Auto`、损坏配置 fail-closed 隔离恢复、SQLite `secure_delete` 物理擦除与 `llama.cpp` 断点续传加固。
+- **`v0.7.12`**：三层浏览器定向 `open_url` 路由（`Action.App`）、`仅限当前窗口` URL 锁、免疫系统语言的 `proc_pidpath` 识别、HTTP `413` 自适应缩放重试与原生 `node24` GitHub Actions。
+- **`v0.7.11`**：轻触锁定/长按说话混合语音重构、三段实时反馈、空闲 WebSocket 自动重连、macOS 台前调度与锁定模式适配及 `220ms` 点击复核（`#18`）。
+- **`v0.7.10`**：全双工语音四件套防护、9 线方向性滚动验证、`仅限当前窗口` 锁、分片输入物理按键让路、Windows `GetWindowBand` UAC 让路、MCP `divemakeup_observe` 与离线 `SenseVoice-Small int8`（~166 MB）STT。
+- **`v0.7.9`**：四档安全模式（`全自动`、`AI 自动`、`先问我`、`仅观察`）、60fps 跟随鼠标 AI 光标伙伴、Windows 11 MSIX 与多实例 `--mcp-stdio` 池隔离、OpenCode Go 预设与 macOS 审批后焦点恢复（`#16`–`#18`）。
+- **`v0.7.8`**：Broker 审计 `open_url` / `open_app`、微批动作（`actions[1..4]`）、Top-40 AX 控件索引、FluidCursor 2D 彗星拖尾、`<30ms` 8 语语音急停、`<250ms` 0-token 微指令、macOS `excludingApplications` 与 `UCKeyTranslate`，以及 Linux 纯 Go Wayland/X11 执行预览。
+
+---
+
+## `v0.7.0` – `v0.7.6`（`2026-12-20` – `2026-12-21`）
+
+- **`v0.7.6`**：Direct 构建默认进入 `AI 自动`（保留 Broker 硬底线）；全局内联模式切换器；一键跳转 macOS 辅助功能 / 输入监听授权。
+- **`v0.7.5`**：LiveBar 受控执行端到端闭环与持久化审批续跑、Qwen Realtime 工具调用、本地模型秒级取消下载与纯透明 macOS 界面。
+- **`v0.7.4`**：Logo 呼应式 AI 动作光标与 270° 引导环，输入动作零明文显示 `Typing` 微标签，支持四档动效强度。
+- **`v0.7.3`**：Linux 原生纯 Go M1 只读 Wayland/X11 抓屏（`#14`）、空闲点击麦克风自动启动、代理环境变量透传与推理模型 `max_tokens` 余量优化。
+- **`v0.7.0` – `v0.7.2`**：悬浮灵动岛（`260×44` + `44×44` MiniOrb）、10 平台系统钥匙串 Vault、进程外 CLI 订阅桥接（`!mas && !msstore`）、8 语教学跟随（`#11`）与 macOS 失效显示器自动清理（`#12`）。
+
+---
+
+## `v0.5.0` – `v0.6.0`（`2026-12-19` – `2026-12-20`）
+
+- **`v0.6.0` — 桌面技能生态与双商店就绪**：发布 **13 个官方 Apache-2.0、纯只读（`guide_only`）、Ed25519 签名的桌面技能**（兼容 `agentskills.io` `SKILL.md`）、交互式 **录制技能**、显式第三方云 AI 同意门控、Mac App Store（`0-SPI`）打包与 Microsoft Store（`WACK 24/24`）管线。
+- **`v0.5.0` – `v0.5.4` — 五后端本地引擎与协议加固**：内置托管 `llama-server`、Ollama、LM Studio、**AMD Lemonade Server** 与 **Apple Silicon oMLX**；Doubao-Seed-Realtime-1.0 与 OpenAI `/v1/responses`；纯 Go 2× `inspect` 放大裁剪；macOS 锁屏检测键修复（`#7`–`#10`）；以及 Linux Wayland GlobalShortcuts 解耦。
+
+更早的基础版本（`v0.2.0`–`v0.4.2`）请查阅 [GitHub Releases](https://github.com/web-casa/divemakeup/releases)。

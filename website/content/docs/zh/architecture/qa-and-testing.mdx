@@ -18,10 +18,10 @@ make gates
 
 校验范围涵盖：
 - **Gate 1（Zero-MyGo 核心层）**：确保纯 Go 核心包与无界面二进制绝不导入 `github.com/egoist/mygo`。
-- **Gate 2（ADR-0002 / 0004 依赖白名单）**：覆盖 `darwin/arm64`、`darwin/amd64`、`windows/amd64`、`windows/arm64` 全部 4 大目标架构，核验 `cmd/dive` 零写入/Broker/SQLite 传递依赖。
+- **Gate 2（ADR-0002 / 0004 依赖白名单）**：覆盖 `darwin/arm64`、`darwin/amd64`、`windows/amd64`、`windows/arm64`、`linux/amd64`、`linux/arm64` 全部 **6 大目标架构**，核验 `cmd/dive` 零写入/Broker/SQLite 传递依赖。
 - **AST 门禁 2b–2e 与 `uiclient-readonly`**：通过 `scripts/check_readonly_ast.go` 静态审计 FFI 调用、纯核心纯净度、`uiclient` 只读消息常量以及 `dive-launcher` / `dive-runtime` / `dive-mcp` 的零 Broker 边界。
 - **Gate 3（`cmd/dive-approval` 隔离）**：确保独立审批窗不链接任何 DSL、UI、`uiclient`、launcher、Broker、Executor 或 Store 代码。
-- **双轨构建与竞态测试**：7 个二进制 × 4 目标架构全量 `CGO_ENABLED=0` 交叉编译、全量单测、`CGO_ENABLED=1 go test -race ./...` 与 `go vet ./...`。
+- **双轨构建与竞态测试**：7 个二进制 × **6 目标架构**全量 `CGO_ENABLED=0` 交叉编译、全量单测、`CGO_ENABLED=1 go test -race ./...` 与 `go vet ./...`。
 
 ## 2. Go 原生模糊测试与微基准测试
 
@@ -56,3 +56,11 @@ make visual-offline
 <Callout type="info" title="防测试标签污染发布构建守卫">
   黑盒视觉探索仅针对临时目录中带 `-tags qa_visible_for_blackbox` 编译的一次性二进制运行。`scripts/check_gates.sh` 及全部打包脚本均会 fail-closed 拦截任何携带该标签的发布构建。
 </Callout>
+
+## 5. `Skydive-Arena` 真实操作系统黑盒评测（`tools/dive-eval`）
+
+除单测与真机 E2E 脚本外，Dive Makeup 在仓库 **`tools/dive-eval`** 下提供独立的 Zero-MyGo 评测 CLI（支持 `capabilities`、`serve`、`aggregate`、`compare`、`run-task`、`self-check`），在不改变 7 二进制发布契约的前提下，以**零 DOM / JS / CDP 注入**方式对上游 `Skydive-Arena` 执行真实桌面黑盒评分。
+
+- **与用户一致的多进程安全边界**：仅通过原生系统截图（Windows `DXGI`、Linux `X11`）观察画面，并通过 `SafetyBroker` + HMAC-SHA256 IPC 执行动作，绝不依赖浏览器脚本注入。
+- **零密钥脱敏卫生**：所有导出报告均经过 `arena.RedactSecrets` 脱敏，仓库内不预置任何第三方 Arena 资源。
+- **完整成绩单与复现命令**：请参阅 [Skydive-Arena 真实桌面基准评测](/zh/docs/benchmarks/skydive-arena) 文档，查看 13 任务诚实能力矩阵、Core 5 多模型结果（`GLM-5.4` 均分 `443.00`、`DeepSeek-V4.1-Flash` 峰值 `416.60`、`MiniMax-M4` `319.20`）及复现步骤。

@@ -17,7 +17,7 @@ Instead of writing long-lived static auth tokens to disk, `dive-launcher --mcp-s
 
 ## 1. Generate Ready-to-Paste Config JSON
 
-Run `--print-mcp-config` to output a template pre-populated with your exact `dive-launcher` binary path. In `v0.7.10`, pass **`--mcp-host`** to emit host-ready config for **Google Antigravity (`agy`)**, **Claude**, **Cursor**, **Codex**, or **OpenCode**:
+Run `--print-mcp-config` to output a template pre-populated with your exact `dive-launcher` binary path. Pass **`--mcp-host`** to emit host-ready config for **Google Antigravity (`agy`)**, **Claude**, **Cursor**, **Codex**, or **OpenCode**:
 
 ```bash
 ./bin/dive-launcher --print-mcp-config
@@ -118,7 +118,8 @@ Sample output:
 
 1. Call `divemakeup_status` to inspect broker health, takeover monitor readiness, and the current monotonic `epoch` and `session_id`.
 2. Call `divemakeup_acquire_lease` to obtain the sole login-session desktop write lease.
-3. Call `divemakeup_observe` (`v0.7.10`) to mint an authoritative, single-use **30s** `observation_id` from `SafetyBroker` (or pass inline `observe: true` on `divemakeup_propose_action`).
+3. Call `divemakeup_observe` to mint an authoritative, single-use **30s** `observation_id` from `SafetyBroker` (or pass inline `observe: true` on `divemakeup_propose_action`).
 4. Submit bounded, idempotent desktop actions via `divemakeup_propose_action` using a unique `action_id`, fresh `observation_id`, and expected `target_window_id`.
-5. Track progress in durable tasks (`divemakeup_task_create`) and owned task notes (`divemakeup_vfs_patch`).
-6. Call `divemakeup_release_lease` when finished (or disconnect to auto-revoke).
+5. If `divemakeup_propose_action` returns `approval_required: true`, poll `divemakeup_action_result` with the same `action_id` until `state` reaches `finished` to inspect the final `outcome` and sanitized `reason`.
+6. Track progress in durable tasks (`divemakeup_task_create`) and owned task notes (`divemakeup_vfs_patch`).
+7. Call `divemakeup_release_lease` when finished (or disconnect to auto-revoke).

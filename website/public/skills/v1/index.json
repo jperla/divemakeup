@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-22T07:15:00Z",
+  "generated_at_utc": "2026-12-27T16:10:43Z",
   "skills": [
     {
       "name": "blender-bevel-modifier-render",
@@ -209,6 +209,27 @@
       "manifest_url": "v1/packages/proxmox-ve-vm-snapshot/1.0.3/manifest.json",
       "manifest_sha256": "ec0c7e3b7cf5e8a4261643f72b8b7c44fab11bf712d8ef001525c684eca3334c",
       "skill_sha256": "4c426175c76de29d581f3a7f726cd760a4942fc6ef34390cbaa59e350cb1bc88"
+    },
+    {
+      "name": "skydive-arena-challenge",
+      "version": "1.0.0",
+      "description": "Guides the user step-by-step in a desktop browser through the live Skydive-Arena evaluation space on Hugging Face: pick a Core 5 task, copy the standardized model prompt, summon Dive Makeup's floating island in AI Auto mode, and inspect or export the programmatic 1000-point score breakdown. Use when benchmarking or demoing real desktop computer-use workflows.",
+      "license": "Apache-2.0",
+      "author": "divemakeup-official",
+      "os": [
+        "darwin",
+        "linux",
+        "windows"
+      ],
+      "apps": [
+        "Skydive-Arena (Browser)"
+      ],
+      "execution_mode": "guide_only",
+      "risk_ceiling": "L0",
+      "has_scripts": false,
+      "manifest_url": "v1/packages/skydive-arena-challenge/1.0.0/manifest.json",
+      "manifest_sha256": "e6a4fef6cf6e9eb431a508ee9cca8f299ceb092d3d3654eb138f8d3cd155bb85",
+      "skill_sha256": "ff14b386ed9471cc7192deb8dd3534e8aca343dff230fa163e7e757d115226d8"
     },
     {
       "name": "system-files-batch-rename",

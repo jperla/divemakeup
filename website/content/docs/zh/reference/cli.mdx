@@ -12,6 +12,7 @@ icon: terminal
 | :--- | :--- | :--- | :--- |
 | `--lang` | `string` | `""` | 临时覆盖界面语言（`zh`、`en`、`zh-TW`、`ja`、`de`、`ko`、`es`、`fr`）；留空时跟随 `config.json`。 |
 | `--config` | `string` | `""` | 指定自定义无密钥 `config.json` 路径。 |
+| `--data-dir` | `string` | `""` | 可选的按实例状态目录覆盖路径（默认读取 `DIVE_DATA_DIR` 环境变量或系统用户配置目录）。 |
 | `--provider` | `string` | `""` | 覆盖本次运行的模型驱动（`mock`、`qwen`、`gemini`、`openai`、`doubao` 或 `custom`）。 |
 | `--sandbox` | `string` | `""` | 启动后直接进入指定离线沙盒（`flyer_annotate`、`guide_finder` 或 `mock_form`）。 |
 | `--doctor` | `bool` | `false` | 严格只读离线健康体检并退出（零网络、零凭据打印；支持 `--json`）。 |
@@ -31,7 +32,7 @@ icon: terminal
 ## 常用 CLI 命令示例
 
 ```bash
-# 以简体中文启动默认 M1 只读教学界面
+# 官网 Direct 构建默认以 AI 自动模式启动（可随时切回只读）
 ./bin/dive-launcher --lang zh
 
 # 运行离线体检、微基准、零网络确定性评测与 Voice UX 话轮回放
@@ -66,7 +67,7 @@ make build-all
 make icons
 
 # 构建可复现本地桌面安装包
-VERSION=0.7.12 ARCH=arm64 ./scripts/package_macos.sh
-VERSION=0.7.12 ARCH=amd64 ./scripts/package_windows.sh
-VERSION=0.7.12 ARCH=amd64 ./scripts/package_linux.sh
+VERSION=0.10.0 ARCH=arm64 ./scripts/package_macos.sh
+VERSION=0.10.0 ARCH=amd64 ./scripts/package_windows.sh
+VERSION=0.10.0 ARCH=amd64 ./scripts/package_linux.sh
 ```

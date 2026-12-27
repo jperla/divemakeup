@@ -715,7 +715,7 @@ func parseSkillFrontmatterName(t *testing.T, skillMDPath string) string {
 	return ""
 }
 
-// Gate 4: All 6 starter skills + 7 catalog skills on disk are registered in officialSkillsCatalogI18n.
+// Gate 4: All 6 starter skills + 8 catalog skills on disk are registered in officialSkillsCatalogI18n.
 func TestI18nGate_OfficialSkillsFull8LocaleCoverage(t *testing.T) {
 	starterPaths, err := filepath.Glob(filepath.Join("..", "skills", "starter", "*", "SKILL.md"))
 	if err != nil {
@@ -728,8 +728,8 @@ func TestI18nGate_OfficialSkillsFull8LocaleCoverage(t *testing.T) {
 	if len(starterPaths) != 6 {
 		t.Fatalf("expected 6 starter SKILL.md files, got %d: %v", len(starterPaths), starterPaths)
 	}
-	if len(catalogPaths) != 7 {
-		t.Fatalf("expected 7 catalog SKILL.md files, got %d: %v", len(catalogPaths), catalogPaths)
+	if len(catalogPaths) != 8 {
+		t.Fatalf("expected 8 catalog SKILL.md files, got %d: %v", len(catalogPaths), catalogPaths)
 	}
 
 	allPaths := append(starterPaths, catalogPaths...)

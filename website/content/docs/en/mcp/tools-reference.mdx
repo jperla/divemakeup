@@ -4,7 +4,7 @@ description: Complete input and output schema reference for all 10 official Dive
 icon: widget
 ---
 
-The Dive Makeup MCP server (`divemakeup-mcp`, updated for `v0.10.1`) exposes **10 tools** strictly routed through authenticated local IPC to `SafetyBroker`.
+The Dive Makeup MCP server (`divemakeup-mcp`, updated for `v0.10.0`) exposes **10 tools** strictly routed through authenticated local IPC to `SafetyBroker`.
 
 <Callout type="info" title="Server-Side Authority">
   MCP `ToolAnnotations` (`ReadOnlyHint`, `DestructiveHint`, `IdempotentHint`) are UX hints for clients only. `SafetyBroker` always stamps `VerifiedPrincipal` from OS peer credentials and enforces risk classification, approval challenges, and VFS ACLs authoritatively on the server side.
@@ -33,7 +33,7 @@ Explicitly release the active desktop write lease and revoke any pending proposa
 
 ---
 
-### `divemakeup_observe` (`v0.10.0`)
+### `divemakeup_observe`
 Capture a fresh desktop observation and mint an authoritative **`SafetyBroker` single-use 30s observation token** (`observation_id`) to ground subsequent actions without relying on client-supplied frame IDs.
 - **Annotations**: `ReadOnlyHint: true`, `OpenWorldHint: false`
 - **Input**:

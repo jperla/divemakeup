@@ -3,7 +3,7 @@ import type { SkillsUiCopy, SkillsUiCopyMap } from './skills-i18n-types';
 const EN_COPY: SkillsUiCopy = {
   metaTitle: 'Desktop Skills Catalog — Dive Makeup',
   metaDescription:
-    'Browse all 13 official Ed25519-signed, read-only (L0) Desktop Skills for Dive Makeup. Zero scripts, Apache-2.0 licensed, verified offline before install.',
+    'Browse all 14 official Ed25519-signed, read-only (L0) Desktop Skills for Dive Makeup. Zero scripts, Apache-2.0 licensed, verified offline before install.',
   heroLine1: 'Desktop Skills',
   heroLine2: 'for real workflows.',
   subtitle:
@@ -135,7 +135,7 @@ const EN_COPY: SkillsUiCopy = {
 const ZH_COPY: SkillsUiCopy = {
   metaTitle: '桌面技能目录 — Dive Makeup',
   metaDescription:
-    '浏览全部 13 个官方 Ed25519 离线签名、只读（L0）的 Dive Makeup 桌面技能包。零可执行脚本、Apache-2.0 开源协议、安装前全量内存校验。',
+    '浏览全部 14 个官方 Ed25519 离线签名、只读（L0）的 Dive Makeup 桌面技能包。零可执行脚本、Apache-2.0 开源协议、安装前全量内存校验。',
   heroLine1: '桌面技能目录',
   heroLine2: '为真实软件工作流而生',
   subtitle:
@@ -266,7 +266,7 @@ const ZH_COPY: SkillsUiCopy = {
 const ZH_TW_COPY: SkillsUiCopy = {
   metaTitle: '桌面技能目錄 — Dive Makeup',
   metaDescription:
-    '瀏覽全部 13 個官方 Ed25519 離線簽章、唯讀（L0）的 Dive Makeup 桌面技能包。零可執行腳本、Apache-2.0 開源授權、安裝前全量記憶體驗證。',
+    '瀏覽全部 14 個官方 Ed25519 離線簽章、唯讀（L0）的 Dive Makeup 桌面技能包。零可執行腳本、Apache-2.0 開源授權、安裝前全量記憶體驗證。',
   heroLine1: '桌面技能目錄',
   heroLine2: '為真實軟體工作流程而生',
   subtitle:
@@ -397,7 +397,7 @@ const ZH_TW_COPY: SkillsUiCopy = {
 const JA_COPY: SkillsUiCopy = {
   metaTitle: 'デスクトップスキルカタログ — Dive Makeup',
   metaDescription:
-    'Ed25519 でオフライン署名された読み取り専用（L0）の Dive Makeup 公式デスクトップスキル 13 件を閲覧できます。スクリプトなし、Apache-2.0。',
+    'Ed25519 でオフライン署名された読み取り専用（L0）の Dive Makeup 公式デスクトップスキル 14 件を閲覧できます。スクリプトなし、Apache-2.0。',
   heroLine1: 'デスクトップスキル',
   heroLine2: '実践ワークフローのために。',
   subtitle:
@@ -529,7 +529,7 @@ const JA_COPY: SkillsUiCopy = {
 const DE_COPY: SkillsUiCopy = {
   metaTitle: 'Desktop-Skills-Katalog — Dive Makeup',
   metaDescription:
-    'Entdecke alle 13 offiziellen, Ed25519-signierten und schreibgeschützten (L0) Desktop-Skills für Dive Makeup. Keine Skripte, Apache-2.0.',
+    'Entdecke alle 14 offiziellen, Ed25519-signierten und schreibgeschützten (L0) Desktop-Skills für Dive Makeup. Keine Skripte, Apache-2.0.',
   heroLine1: 'Desktop-Skills',
   heroLine2: 'für echte Workflows.',
   subtitle:
@@ -661,7 +661,7 @@ const DE_COPY: SkillsUiCopy = {
 const KO_COPY: SkillsUiCopy = {
   metaTitle: '데스크톱 스킬 카탈로그 — Dive Makeup',
   metaDescription:
-    'Ed25519로 오프라인 서명된 읽기 전용(L0) 공식 Dive Makeup 데스크톱 스킬 13종을 살펴보세요. 스크립트 없음, Apache-2.0.',
+    'Ed25519로 오프라인 서명된 읽기 전용(L0) 공식 Dive Makeup 데스크톱 스킬 14종을 살펴보세요. 스크립트 없음, Apache-2.0.',
   heroLine1: '데스크톱 스킬',
   heroLine2: '실전 워크플로우를 위한 가이드.',
   subtitle:
@@ -792,7 +792,7 @@ const KO_COPY: SkillsUiCopy = {
 const ES_COPY: SkillsUiCopy = {
   metaTitle: 'Catálogo de Skills de Escritorio — Dive Makeup',
   metaDescription:
-    'Explora los 13 Desktop Skills oficiales de solo lectura (L0) firmados con Ed25519 para Dive Makeup. Sin scripts y con licencia Apache-2.0.',
+    'Explora los 14 Desktop Skills oficiales de solo lectura (L0) firmados con Ed25519 para Dive Makeup. Sin scripts y con licencia Apache-2.0.',
   heroLine1: 'Desktop Skills',
   heroLine2: 'para flujos reales.',
   subtitle:
@@ -924,7 +924,7 @@ const ES_COPY: SkillsUiCopy = {
 const FR_COPY: SkillsUiCopy = {
   metaTitle: 'Catalogue de Skills Bureau — Dive Makeup',
   metaDescription:
-    'Parcourez les 13 Desktop Skills officiels en lecture seule (L0), signés avec Ed25519 pour Dive Makeup. Zéro script, licence Apache-2.0.',
+    'Parcourez les 14 Desktop Skills officiels en lecture seule (L0), signés avec Ed25519 pour Dive Makeup. Zéro script, licence Apache-2.0.',
   heroLine1: 'Desktop Skills',
   heroLine2: 'pour des flux concrets.',
   subtitle:
